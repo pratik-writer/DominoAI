@@ -16,7 +16,7 @@ load_dotenv()
 DATA_DIR = Path(__file__).parent / "data"
 EMBED_MODEL = "all-MiniLM-L6-v2"
 LLM_MODEL = "llama-3.3-70b-versatile"
-TOP_K = 3
+TOP_K = 8
 
 
 def load_articles(data_dir: Path) -> list[dict]:
@@ -75,6 +75,12 @@ def main():
 
     query_vec = embed_texts(embedder, [query])[0]
     top_idx, scores = retrieve(query_vec, doc_vecs, TOP_K)
+
+    all_scores=doc_vecs @ query_vec
+    print("--Similarity scores across all docs--")
+    for i,article in enumerate(articles):
+        print(f"{article['id']} score={all_scores[i]:.3f}")
+
 
     print("\n--- Retrieved articles ---")
     retrieved = []
