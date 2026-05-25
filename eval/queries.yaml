@@ -1,0 +1,24 @@
+- name: direct_depositors
+  query: Which companies have direct deposit or operating account exposure to Meridian Bank?
+  expected_articles: [article_02, article_03, article_07, article_08]
+  expected_entities: [Helix Robotics, Northwind Ventures, BlueTrail Logistics, TechPay]
+
+- name: indirect_automakers
+  query: Which automakers might face supply chain disruption from the Meridian Bank crisis?
+  expected_articles: [article_01, article_02, article_04]
+  expected_entities: [Cascade Manufacturing, Helix Robotics]
+
+- name: insurance_exposure
+  query: Which insurance companies are exposed to Meridian Bank?
+  expected_articles: [article_06]
+  expected_entities: [Apex Insurance]
+
+- name: regional_banking_contagion
+  query: Which other banks have been affected by the Meridian Bank crisis through market contagion?
+  expected_articles: [article_05]
+  expected_entities: [Pinecrest Bank]
+
+- name: vc_portfolio_exposure
+  query: Which venture capital firms and their portfolio companies are exposed to Meridian Bank?
+  expected_articles: [article_02, article_03, article_07]
+  expected_entities: [Northwind Ventures, Helix Robotics, BlueTrail Logistics]
