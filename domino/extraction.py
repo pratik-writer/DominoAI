@@ -12,7 +12,7 @@ import json
 from pydantic import TypeAdapter, ValidationError
 
 from domino.llm import LLMClient
-from domino.models import Article, Entity
+from domino.models import Article, ArticleGraph, Entity, Relation
 
 
 _ENTITY_PROMPT = """You are extracting named entities from a financial news article.
@@ -48,3 +48,67 @@ def extract_entities(article: Article, llm: LLMClient) -> list[Entity]:
         return TypeAdapter(list[Entity]).validate_python(entities_raw)
     except ValidationError as e:
         raise ValueError(f"entity extraction for {article.id} returned invalid data: {e}") from e
+
+
+_RELATION_PROMPT = """You are extracting directed relationships between entities in a financial news article.
+
+You are given a fixed list of entities already extracted from the article.
+Return ONLY a JSON object of the form:
+{{"relations": [{{"source": "...", "relation": "...", "target": "..."}}, ...]}}
+
+Rules:
+- "source" and "target" MUST be names from the provided entity list, copied exactly
+- "relation" MUST be one of:
+    - "depositor_of"          source holds deposits at target (target is a bank)
+    - "supplier_of"           source supplies goods/services to target
+    - "customer_of"           source buys goods/services from target
+    - "portfolio_company_of"  source is a portfolio company of target (target is a vc)
+    - "insures"               source provides insurance to target
+    - "lends_to"              source has extended credit/debt to target
+- Only emit a relation if the article TEXT directly states or strongly implies it.
+- Do NOT invent relations from general knowledge about these companies.
+- Do NOT emit reflexive relations (source == target).
+- If no relations are supported by the text, return {{"relations": []}}.
+
+Entities in this article:
+{entity_list}
+
+Article id: {article_id}
+Article text:
+\"\"\"
+{article_text}
+\"\"\"
+"""
+
+
+def extract_relations(
+    article: Article, entities: list[Entity], llm: LLMClient
+) -> list[Relation]:
+    if len(entities) < 2:
+        return []
+
+    entity_list = "\n".join(f"- {e.name} ({e.type})" for e in entities)
+    prompt = _RELATION_PROMPT.format(
+        article_id=article.id,
+        article_text=article.text,
+        entity_list=entity_list,
+    )
+    raw = llm.answer_json(prompt)
+    payload = json.loads(raw)
+    relations_raw = payload.get("relations", [])
+    try:
+        relations = TypeAdapter(list[Relation]).validate_python(relations_raw)
+    except ValidationError as e:
+        raise ValueError(f"relation extraction for {article.id} returned invalid data: {e}") from e
+
+    valid_names = {e.name for e in entities}
+    return [
+        r for r in relations
+        if r.source in valid_names and r.target in valid_names and r.source != r.target
+    ]
+
+
+def extract_article_graph(article: Article, llm: LLMClient) -> ArticleGraph:
+    entities = extract_entities(article, llm)
+    relations = extract_relations(article, entities, llm)
+    return ArticleGraph(article_id=article.id, entities=entities, relations=relations)
