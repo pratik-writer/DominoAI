@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from domino.config import get_settings
 from domino.corpus import load_articles
-from domino.extraction import extract_entities
+from domino.extraction import extract_article_graph
 from domino.llm import LLMClient
 
 
@@ -35,10 +35,14 @@ def main() -> int:
     print(article.text[:200] + ("..." if len(article.text) > 200 else ""))
     print()
 
-    entities = extract_entities(article, llm)
-    print(f"Extracted {len(entities)} entities:")
-    for e in entities:
+    graph = extract_article_graph(article, llm)
+    print(f"Extracted {len(graph.entities)} entities:")
+    for e in graph.entities:
         print(f"  - {e.name:35s} [{e.type}]")
+    print()
+    print(f"Extracted {len(graph.relations)} relations:")
+    for r in graph.relations:
+        print(f"  - {r.source} --[{r.relation}]--> {r.target}")
     return 0
 
 
