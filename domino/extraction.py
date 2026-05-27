@@ -70,6 +70,18 @@ Rules:
 - Do NOT emit reflexive relations (source == target).
 - If no relations are supported by the text, return {{"relations": []}}.
 
+Worked examples (study the direction carefully):
+- Article says "Acme Bank holds deposits for Foo Corp"
+    -> {{"source": "Foo Corp", "relation": "depositor_of", "target": "Acme Bank"}}
+- Article says "Foo Corp is a portfolio company of XYZ Ventures"
+    -> {{"source": "Foo Corp", "relation": "portfolio_company_of", "target": "XYZ Ventures"}}
+- Article says "XYZ Ventures' portfolio includes Foo Corp"  (same relationship, different phrasing)
+    -> {{"source": "Foo Corp", "relation": "portfolio_company_of", "target": "XYZ Ventures"}}
+- Article says "Foo Corp buys components from Bar Inc"
+    -> {{"source": "Foo Corp", "relation": "customer_of", "target": "Bar Inc"}}
+- Article says "Bar Inc supplies components to Foo Corp"  (same relationship, different phrasing)
+    -> {{"source": "Bar Inc", "relation": "supplier_of", "target": "Foo Corp"}}
+
 Entities in this article:
 {entity_list}
 
