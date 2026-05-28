@@ -25,6 +25,10 @@ class Settings(BaseSettings):
     top_k: int = 5
     llm_temperature: float = 0.2
 
+    hybrid_alpha: float = 0.5
+    hybrid_hops: int = 2
+    graph_cache_path: Path = PROJECT_ROOT / "data" / "graph_cache.json"
+
 
 def get_settings() -> Settings:
     return Settings()
