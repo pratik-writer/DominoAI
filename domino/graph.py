@@ -65,6 +65,42 @@ class GraphStore:
             frontier = new_nodes
         return reachable
 
+    def expand_with_distance(
+        self, seed_names: list[str], hops: int
+    ) -> dict[str, int]:
+        """Return reachable entity names mapped to their min distance from any seed."""
+        seeds = {n for n in seed_names if n in self._graph}
+        if not seeds or hops < 0:
+            return {n: 0 for n in seeds}
+        undirected = self._graph.to_undirected(as_view=True)
+        distances: dict[str, int] = {n: 0 for n in seeds}
+        frontier: set[str] = set(seeds)
+        for d in range(1, hops + 1):
+            next_frontier: set[str] = set()
+            for node in frontier:
+                next_frontier.update(undirected.neighbors(node))
+            new_nodes = next_frontier - distances.keys()
+            if not new_nodes:
+                break
+            for n in new_nodes:
+                distances[n] = d
+            frontier = new_nodes
+        return distances
+
+    def article_distances(
+        self, seed_names: list[str], hops: int
+    ) -> dict[str, int]:
+        """For each reachable article, the min distance from any seed to any
+        entity that article mentions."""
+        entity_dist = self.expand_with_distance(seed_names, hops)
+        article_dist: dict[str, int] = {}
+        for entity_name, dist in entity_dist.items():
+            for article_id in self._entity_to_articles.get(entity_name, set()):
+                prev = article_dist.get(article_id)
+                if prev is None or dist < prev:
+                    article_dist[article_id] = dist
+        return article_dist
+
     def articles_for(self, entity_names: set[str]) -> set[str]:
         result: set[str] = set()
         for name in entity_names:
