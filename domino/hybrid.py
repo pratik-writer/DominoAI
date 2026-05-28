@@ -45,8 +45,9 @@ class HybridRetriever:
         seeds = self._seed_entities(query)
         if not seeds:
             return {}
-        article_dist = self._graph.article_distances(seeds, hops=self._hops)
-        return {aid: 1.0 / (1.0 + d) for aid, d in article_dist.items()}
+        reachable = self._graph.expand(seeds, hops=self._hops)
+        hit_articles = self._graph.articles_for(reachable)
+        return {aid: 1.0 for aid in hit_articles}
 
     def search(self, query: str, k: int) -> list[RetrievedDoc]:
         if k <= 0:
