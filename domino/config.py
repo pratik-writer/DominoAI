@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     embed_model: str = "all-MiniLM-L6-v2"
     llm_model: str = "llama-3.3-70b-versatile"
 
-    top_k: int = 5
+    top_k: int = 6
     llm_temperature: float = 0.2
 
     hybrid_alpha: float = 0.5
