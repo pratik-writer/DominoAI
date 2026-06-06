@@ -17,8 +17,10 @@ class Settings(BaseSettings):
     )
 
     groq_api_key: str
+    sec_user_agent: str = ""
 
     data_dir: Path = PROJECT_ROOT / "data"
+    raw_filings_dir: Path = PROJECT_ROOT / "data" / "raw_filings"
     embed_model: str = "all-MiniLM-L6-v2"
     llm_model: str = "llama-3.3-70b-versatile"
 
