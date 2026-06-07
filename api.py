@@ -27,7 +27,7 @@ async def lifespan(app: FastAPI):
     settings = get_settings()
     articles = load_articles(settings.data_dir)
     retriever = Retriever(articles, settings.embed_model)
-    llm = LLMClient(settings.groq_api_key, settings.llm_model, settings.llm_temperature)
+    llm = LLMClient.from_settings(settings)
 
     article_graphs = build_graph_cache(articles, llm, settings.graph_cache_path)
     graph = GraphStore(article_graphs)
