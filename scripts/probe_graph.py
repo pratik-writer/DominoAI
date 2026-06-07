@@ -7,9 +7,6 @@ First run extracts everything (~16 Groq calls). Second run should report
 from __future__ import annotations
 
 import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from domino.config import get_settings
 from domino.corpus import load_articles
