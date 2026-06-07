@@ -1,0 +1,76 @@
+"""Build the semiconductor cluster knowledge graph from real 10-K/20-F filings.
+
+Runs the existing entity + relation extraction over the chunks produced by
+scripts/fetch_filings.py. Per-chunk results are cached in
+data/semi_graph_cache.json so re-runs only re-extract changed chunks.
+
+    python scripts/build_semi_graph.py
+
+First run: ~3-5 minutes for 129 chunks at Groq's rate limit.
+Subsequent runs: near-instant for unchanged chunks.
+"""
+
+from __future__ import annotations
+
+from collections import Counter
+
+from domino.config import get_settings
+from domino.edgar import fetch_filings, filings_to_articles
+from domino.graph import GraphStore
+from domino.graph_cache import build_graph_cache
+from domino.llm import LLMClient
+
+
+def main() -> int:
+    settings = get_settings()
+    if not settings.sec_user_agent or "@" not in settings.sec_user_agent:
+        print("ERROR: set SEC_USER_AGENT in .env")
+        return 1
+
+    print("Loading filings ...")
+    filings = fetch_filings(settings.raw_filings_dir, settings.sec_user_agent)
+    articles = filings_to_articles(filings)
+    tickers = {a.id.split("_")[0] for a in articles}
+    print(f"  {len(articles)} chunks across {len(tickers)} tickers\n")
+
+    llm = LLMClient(settings.groq_api_key, settings.llm_model, settings.llm_temperature)
+    cache_path = settings.data_dir / "semi_graph_cache.json"
+
+    print(f"Extracting (cache: {cache_path.name}) ...")
+    graphs = build_graph_cache(articles, llm, cache_path)
+    print(f"  {len(graphs)} article graphs\n")
+
+    all_entities = [e for g in graphs for e in g.entities]
+    all_relations = [r for g in graphs for r in g.relations]
+    print(f"Totals: {len(all_entities)} entity mentions, {len(all_relations)} relations\n")
+
+    print("Entities by type:")
+    for typ, n in Counter(e.type for e in all_entities).most_common():
+        print(f"  {typ:12s} {n}")
+    print()
+
+    # Top entities — aliasing pain shows up here (TSMC vs Taiwan Semiconductor etc).
+    entity_counts = Counter(e.name for e in all_entities)
+    print(f"Unique entity names: {len(entity_counts)}")
+    print("Top 30 by mention count:")
+    for name, n in entity_counts.most_common(30):
+        print(f"  {n:>4}  {name}")
+    print()
+
+    print("Relations by type:")
+    for typ, n in Counter(r.relation for r in all_relations).most_common():
+        print(f"  {typ:25s} {n}")
+    print()
+
+    store = GraphStore(graphs)
+    print(f"GraphStore: {len(store.entity_names)} entity nodes\n")
+    for seed in ["TSMC", "Taiwan Semiconductor Manufacturing Company", "ASML", "Intel"]:
+        if seed in store.entity_names:
+            reach2 = store.expand([seed], hops=2)
+            print(f"  '{seed}' reaches {len(reach2)} entities in 2 hops")
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
