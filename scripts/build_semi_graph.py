@@ -6,8 +6,8 @@ data/semi_graph_cache.json so re-runs only re-extract changed chunks.
 
     python scripts/build_semi_graph.py
 
-First run: ~3-5 minutes for 129 chunks at Groq's rate limit.
-Subsequent runs: near-instant for unchanged chunks.
+Use Gemini (LLM_PROVIDER=gemini) for the full 129-chunk run — Groq's free-tier
+TPD limit (~100K tokens/day) is too small for the whole pipeline.
 """
 
 from __future__ import annotations
@@ -33,10 +33,10 @@ def main() -> int:
     tickers = {a.id.split("_")[0] for a in articles}
     print(f"  {len(articles)} chunks across {len(tickers)} tickers\n")
 
-    llm = LLMClient(settings.groq_api_key, settings.llm_model, settings.llm_temperature)
+    llm = LLMClient.from_settings(settings)
     cache_path = settings.data_dir / "semi_graph_cache.json"
 
-    print(f"Extracting (cache: {cache_path.name}) ...")
+    print(f"Extracting via {settings.llm_provider} (cache: {cache_path.name}) ...")
     graphs = build_graph_cache(articles, llm, cache_path)
     print(f"  {len(graphs)} article graphs\n")
 

@@ -26,7 +26,7 @@ def main() -> int:
         print(f"No article with id={target_id}. Available: {[a.id for a in articles]}")
         return 1
 
-    llm = LLMClient(settings.groq_api_key, settings.llm_model, settings.llm_temperature)
+    llm = LLMClient.from_settings(settings)
 
     print(f"=== {article.id} ===")
     print(article.text[:200] + ("..." if len(article.text) > 200 else ""))

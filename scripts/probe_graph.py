@@ -18,7 +18,7 @@ from domino.llm import LLMClient
 def main() -> int:
     settings = get_settings()
     articles = load_articles(settings.data_dir)
-    llm = LLMClient(settings.groq_api_key, settings.llm_model, settings.llm_temperature)
+    llm = LLMClient.from_settings(settings)
 
     cache_path = settings.data_dir / "graph_cache.json"
     article_graphs = build_graph_cache(articles, llm, cache_path)
