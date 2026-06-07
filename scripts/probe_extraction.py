@@ -9,9 +9,6 @@ Not part of the test suite. Use this to iterate on the extraction prompt.
 from __future__ import annotations
 
 import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from domino.config import get_settings
 from domino.corpus import load_articles
