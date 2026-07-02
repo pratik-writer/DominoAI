@@ -62,6 +62,7 @@ Rules:
     - "depositor_of"          source holds deposits at target (target is a bank)
     - "supplier_of"           source supplies goods/services to target
     - "customer_of"           source buys goods/services from target
+    - "competitor_of"         source competes with target in the same product market
     - "portfolio_company_of"  source is a portfolio company of target (target is a vc)
     - "insures"               source provides insurance to target
     - "lends_to"              source has extended credit/debt to target
