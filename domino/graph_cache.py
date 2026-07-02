@@ -7,7 +7,9 @@ Stores a JSON file mapping article_id -> {hash, graph}. On load:
   - any cached article id that no longer exists in the corpus is dropped
 
 Failure to read the cache file is non-fatal: we treat it as empty and rebuild.
-Writing happens once at the end of build_graph_cache, never partially.
+We write after every fresh extraction so an interrupted run preserves all
+completed chunks (LLM calls are slow and rate-limited; losing them is
+expensive).
 """
 
 from __future__ import annotations
@@ -16,7 +18,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from pydantic import TypeAdapter, ValidationError
+from pydantic import ValidationError
 
 from domino.extraction import extract_article_graph
 from domino.llm import LLMClient
@@ -38,7 +40,9 @@ def _load_cache(path: Path) -> dict[str, dict]:
 
 def _save_cache(path: Path, cache: dict[str, dict]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(cache, indent=2), encoding="utf-8")
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(cache, indent=2), encoding="utf-8")
+    tmp.replace(path)
 
 
 def build_graph_cache(
@@ -61,7 +65,8 @@ def build_graph_cache(
         else:
             graph = None
 
-        if graph is None:
+        was_fresh = graph is None
+        if was_fresh:
             graph = extract_article_graph(article, llm)
             rebuilt += 1
 
@@ -70,6 +75,11 @@ def build_graph_cache(
             "hash": article_hash,
             "graph": graph.model_dump(),
         }
+
+        # Persist after every fresh extraction. Reused entries don't need
+        # writes — they're already on disk in `cache`.
+        if was_fresh:
+            _save_cache(cache_path, fresh_cache)
 
     _save_cache(cache_path, fresh_cache)
     print(f"[graph cache] reused {len(articles) - rebuilt}, rebuilt {rebuilt}")
