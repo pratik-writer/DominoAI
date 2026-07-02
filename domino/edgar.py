@@ -209,8 +209,15 @@ def filings_to_articles(
     filings: dict[str, Path],
     cluster: list[FilingSpec] = SEMI_CLUSTER,
     fiscal_year: int = 2022,
+    max_chunks_per_ticker: int | None = None,
 ) -> list[Article]:
-    """End-to-end: HTML -> Risk Factors -> chunked -> Article list."""
+    """End-to-end: HTML -> Risk Factors -> chunked -> Article list.
+
+    `max_chunks_per_ticker` caps the number of chunks emitted per filing.
+    Chunks are sliding-window from the section start, so a small cap
+    (e.g. 3) keeps the most material risks — companies disclose their
+    biggest risks first.
+    """
     by_ticker = {s.ticker: s for s in cluster}
     articles: list[Article] = []
     for ticker, path in filings.items():
@@ -224,6 +231,8 @@ def filings_to_articles(
         if not chunks:
             print(f"  SKIP {ticker}: section too short ({section_words} words) — likely TOC slice")
             continue
+        if max_chunks_per_ticker is not None:
+            chunks = chunks[:max_chunks_per_ticker]
         print(f"  OK   {ticker}: {section_words} words -> {len(chunks)} chunks")
         for i, chunk in enumerate(chunks):
             articles.append(
