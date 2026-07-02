@@ -2,6 +2,10 @@
 
 Holds a NetworkX MultiDiGraph plus an entity -> {article_ids} index.
 
+Entity names are canonicalized on construction (see domino.entity_resolution)
+so aliases -- "TSMC" vs "Taiwan Semiconductor Manufacturing Company" -- share
+one graph node instead of splitting reachability across two.
+
 Two query primitives:
   - expand(seed_names, hops): return all entity names reachable in <= N hops
     from any seed, treating edges as undirected for expansion
@@ -18,6 +22,7 @@ from collections import defaultdict
 
 import networkx as nx
 
+from domino.entity_resolution import build_canonical_map
 from domino.models import ArticleGraph
 
 
@@ -27,28 +32,41 @@ class GraphStore:
         self._entity_to_articles: dict[str, set[str]] = defaultdict(set)
         self._entity_type: dict[str, str] = {}
 
+        all_names = [e.name for ag in article_graphs for e in ag.entities]
+        self._canonical = build_canonical_map(all_names)
+
         for ag in article_graphs:
             for entity in ag.entities:
-                self._graph.add_node(entity.name, type=entity.type)
-                self._entity_to_articles[entity.name].add(ag.article_id)
-                self._entity_type[entity.name] = entity.type
+                name = self._canonical[entity.name]
+                self._graph.add_node(name, type=entity.type)
+                self._entity_to_articles[name].add(ag.article_id)
+                self._entity_type[name] = entity.type
             for rel in ag.relations:
                 self._graph.add_edge(
-                    rel.source,
-                    rel.target,
+                    self._canonical.get(rel.source, rel.source),
+                    self._canonical.get(rel.target, rel.target),
                     relation=rel.relation,
                     article_id=ag.article_id,
                 )
+
+    def canonical_name(self, name: str) -> str | None:
+        """The graph node a raw entity name resolves to, or None if unseen."""
+        return self._canonical.get(name)
+
+    def _resolve_seeds(self, names: list[str] | set[str]) -> set[str]:
+        """Map raw names to their canonical graph node, dropping unknown ones."""
+        resolved = {self._canonical.get(n, n) for n in names}
+        return {n for n in resolved if n in self._graph}
 
     @property
     def entity_names(self) -> list[str]:
         return list(self._graph.nodes)
 
     def has_entity(self, name: str) -> bool:
-        return name in self._graph
+        return self._canonical.get(name, name) in self._graph
 
     def expand(self, seed_names: list[str], hops: int) -> set[str]:
-        seeds = {n for n in seed_names if n in self._graph}
+        seeds = self._resolve_seeds(seed_names)
         if not seeds or hops <= 0:
             return seeds
         undirected = self._graph.to_undirected(as_view=True)
@@ -69,7 +87,7 @@ class GraphStore:
         self, seed_names: list[str], hops: int
     ) -> dict[str, int]:
         """Return reachable entity names mapped to their min distance from any seed."""
-        seeds = {n for n in seed_names if n in self._graph}
+        seeds = self._resolve_seeds(seed_names)
         if not seeds or hops < 0:
             return {n: 0 for n in seeds}
         undirected = self._graph.to_undirected(as_view=True)
@@ -104,5 +122,6 @@ class GraphStore:
     def articles_for(self, entity_names: set[str]) -> set[str]:
         result: set[str] = set()
         for name in entity_names:
-            result.update(self._entity_to_articles.get(name, set()))
+            canonical = self._canonical.get(name, name)
+            result.update(self._entity_to_articles.get(canonical, set()))
         return result
