@@ -16,13 +16,13 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    groq_api_key: str
+    lightning_api_key: str = ""
     sec_user_agent: str = ""
 
     data_dir: Path = PROJECT_ROOT / "data"
     raw_filings_dir: Path = PROJECT_ROOT / "data" / "raw_filings"
     embed_model: str = "all-MiniLM-L6-v2"
-    llm_model: str = "llama-3.3-70b-versatile"
+    llm_model: str = "openai/gpt-5"
 
     top_k: int = 6
     llm_temperature: float = 0.2
