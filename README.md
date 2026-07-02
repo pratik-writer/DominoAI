@@ -38,7 +38,7 @@ What does NOT yet work:
 python -m venv .venv
 .venv\Scripts\activate          # Windows
 source .venv/bin/activate       # macOS/Linux
-pip install -r requirements.txt
+pip install -e ".[dev]"
 cp .env.example .env            # then fill in GROQ_API_KEY
 ```
 
@@ -107,7 +107,7 @@ careerops/
 │   └── probe_hybrid.py
 ├── api.py                      # FastAPI entrypoint
 ├── main.py                     # Phase 1 prototype (preserved)
-├── requirements.txt
+├── pyproject.toml
 ├── .env.example
 └── README.md                   # this file
 ```
