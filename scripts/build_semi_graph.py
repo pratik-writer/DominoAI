@@ -6,8 +6,8 @@ data/semi_graph_cache.json so re-runs only re-extract changed chunks.
 
     python scripts/build_semi_graph.py
 
-Use Gemini (LLM_PROVIDER=gemini) for the full 129-chunk run — Groq's free-tier
-TPD limit (~100K tokens/day) is too small for the whole pipeline.
+Uses Lightning AI (credit-based, see LIGHTNING_API_KEY in .env) — no
+free-tier rate limits to fight.
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ def main() -> int:
     llm = LLMClient.from_settings(settings)
     cache_path = settings.data_dir / "semi_graph_cache.json"
 
-    print(f"Extracting via {settings.llm_provider} (cache: {cache_path.name}) ...")
+    print(f"Extracting via {settings.llm_model} (cache: {cache_path.name}) ...")
     graphs = build_graph_cache(articles, llm, cache_path)
     print(f"  {len(graphs)} article graphs\n")
 
@@ -63,9 +63,22 @@ def main() -> int:
     print()
 
     store = GraphStore(graphs)
-    print(f"GraphStore: {len(store.entity_names)} entity nodes\n")
+    print(f"GraphStore: {len(store.entity_names)} entity nodes "
+          f"(collapsed from {len(entity_counts)} raw names)\n")
+
+    merged = {}
+    for raw in entity_counts:
+        canon = store.canonical_name(raw)
+        if canon != raw:
+            merged.setdefault(canon, []).append(raw)
+    if merged:
+        print("Aliases collapsed:")
+        for canon, variants in sorted(merged.items()):
+            print(f"  {canon}  <-  {', '.join(sorted(variants))}")
+        print()
+
     for seed in ["TSMC", "Taiwan Semiconductor Manufacturing Company", "ASML", "Intel"]:
-        if seed in store.entity_names:
+        if store.has_entity(seed):
             reach2 = store.expand([seed], hops=2)
             print(f"  '{seed}' reaches {len(reach2)} entities in 2 hops")
 
