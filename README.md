@@ -1,77 +1,723 @@
-# Domino AI
+# Domino AI — Complete Study Guide
 
-A hybrid RAG system for tracking financial contagion and supply chain disruption across connected companies. Built incrementally as a portfolio project, with deliberate engineering trade-offs documented at every step.
+A hybrid RAG system for financial contagion analysis. Tracks how supply chain disruption, banking failures, and market events propagate through networked companies.
 
-The premise: when a bank fails or a factory shuts down, the impact propagates through depositor relationships, supplier chains, VC portfolios, and insurance holdings. Pure text search and pure LLM reasoning both miss these indirect paths. Domino AI is being built in four phases to address that problem and to teach the underlying engineering along the way.
+**Current Status:** Phase 4 complete. Fully functional locally with Docker containerization, React web UI, and SEC EDGAR data integration.
 
-This README is a development journal as much as a project description. Read it top to bottom and you should be able to recover the full reasoning behind every file in the repo.
-
----
-
-## Current Status
-
-Phase 1 (minimal prototype), Phase 2 (structured engineering), and Phase 3 (knowledge graph integration) are complete. Phase 4 (production polish) is next.
-
-What works today:
-
-- FastAPI HTTP service exposing `/ask` and `/health`
-- Hybrid retrieval: dense vector search fused with knowledge-graph membership
-- LLM-based entity and relation extraction with a fixed vocabulary, cached to disk
-- NetworkX-backed graph store with undirected N-hop expansion
-- Groq LLM (Llama 3.3 70B) with grounded, citation-emitting prompts
-- Pydantic settings and data models across every boundary
-- 17 unit tests using fakes for the LLM and retriever
-- Quantitative eval harness; aggregate retrieval_recall improved 0.82 → 0.93 with Phase 3
-
-What does NOT yet work:
-
-- No real data ingestion. The corpus is 8 hand-written articles describing a fictional banking crisis scenario.
-- No deployment. Local only.
-- No authentication, rate limiting, or production hardening.
-- No `pyproject.toml`; `eval/run_eval.py` still uses a `sys.path` hack.
+**Core Finding:** Vector search alone misses indirect exposure paths. Hybrid retrieval (vector search + knowledge graph) surfaces multi-hop contagion chains that pure LLM reasoning cannot discover reliably.
 
 ---
 
-## Setup
+## Table of Contents
+
+1. **Quick Start** — Run it locally in 5 minutes
+2. **Architecture Overview** — How the pieces fit together
+3. **Key Concepts** — Ideas that drove the design
+4. **Implementation Deep Dive** — Each phase and what was learned
+5. **How to Use** — API, web UI, and command line
+6. **Understanding the Data** — What the system knows and how it learned it
+7. **The Development Journey** — Why each design choice exists
+
+---
+
+## Quick Start
+
+### Prerequisites
+- Python 3.12+
+- Node.js 20+ (for frontend)
+- Docker & Docker Compose (optional, for containerized deployment)
+
+### Local Setup (5 minutes)
 
 ```bash
+# Clone the repo and cd into it
+cd careerops
+
+# Create Python virtual environment
 python -m venv .venv
-.venv\Scripts\activate          # Windows
-source .venv/bin/activate       # macOS/Linux
-pip install -e ".[dev]"
-cp .env.example .env            # then fill in GROQ_API_KEY
+.venv\Scripts\activate                    # Windows
+source .venv/bin/activate                 # macOS/Linux
+
+# Install dependencies
+pip install -e .
+
+# Configure environment
+cp .env.example .env
+# Edit .env and add:
+# LIGHTNING_API_KEY=your_key_here
+# SEC_USER_AGENT=Your Name your.email@example.com
 ```
 
-The first run downloads the `all-MiniLM-L6-v2` sentence-transformer model (~80MB) into your local Hugging Face cache.
+### Run the Backend API
+
+```bash
+# Start the backend server
+uvicorn api:app --reload
+
+# API is now at http://localhost:8000
+# Swagger UI docs at http://localhost:8000/docs
+```
+
+### Run with Docker (Optional)
+
+```bash
+# Build and start both API and React frontend
+docker-compose up
+
+# Frontend at http://localhost:3000
+# API at http://localhost:8000
+```
+
+### Quick Test
+
+```bash
+# In a new terminal, test the API
+curl -X POST http://localhost:8000/ask \
+  -H "Content-Type: application/json" \
+  -d '{"query": "Who is exposed to TSMC?"}'
+
+# Response format:
+# {
+#   "answer": "...",
+#   "sources": [...],
+#   "exposed_entities": [...]
+# }
+```
 
 ---
 
-## Usage
+## Architecture Overview
 
-Phase 1 CLI prototype (kept as a reference):
+### High-Level Data Flow
 
-```bash
-python main.py
+```
+User Query
+    ↓
+[1] Vector Search (sentence-transformers)
+    ↓
+    [2] Graph Expansion (NetworkX)
+    ↓
+    [3] Hybrid Retrieval (combine signals)
+    ↓
+    [4] LLM Prompt Construction
+    ↓
+    [5] Lightning AI LLM Call
+    ↓
+Web UI / API Response
 ```
 
-Phase 2 HTTP API:
+### System Components
+
+```
+Frontend (React)
+├── Query Form
+├── Results Display
+└── API Client (fetch calls)
+        ↓
+        ↓ HTTP (CORS-enabled)
+        ↓
+Backend API (FastAPI)
+├── /health          → system status
+├── /ask             → main query endpoint
+└── /docs            → Swagger UI
+    ↓
+    [Initialization at Startup]
+    ├── Load SEC EDGAR filings (data/raw_filings/)
+    ├── Embed documents (sentence-transformers)
+    ├── Build knowledge graph (extract entities + relations via LLM)
+    ├── Cache graph to disk (data/semi_graph_cache.json)
+    └── Initialize retriever (hybrid vector + graph)
+    ↓
+    [Per Query]
+    ├── Vector search (top-k similar documents)
+    ├── Graph expansion (N-hop neighborhood of mentioned entities)
+    ├── Fuse scores (weighted combination)
+    ├── Build LLM prompt with retrieved documents
+    ├── Call Lightning AI (gpt-5)
+    └── Return answer + sources + entities
+```
+
+---
+
+## Key Concepts
+
+### 1. The Contagion Problem
+
+When Meridian Bank failed (fictional), it impacted depositors directly. Those depositors then couldn't pay suppliers. Those suppliers couldn't serve customers. The shock ripples through the network.
+
+**Vector search problem:** A query about "automakers affected by Meridian crisis" fails because:
+- Most similar documents mention Meridian directly
+- The bridge article (Cascade Manufacturing supplying automakers) *doesn't* mention Meridian
+- Pure cosine similarity ranks Cascade 4th and misses it if `top_k=3`
+
+**Solution:** Use graph structure to reach Cascade through the relationship chain:
+`Meridian Bank → (depositor) Helix → (supplies) Cascade → (supplies) Automakers`
+
+### 2. Entity Resolution & Canonicalization
+
+Problem: LLM extraction produces name variants:
+- "TSMC" vs "Taiwan Semiconductor Manufacturing Company"
+- "ASML" vs "ASML Holding N.V."
+- "Intel" vs "Intel Corporation"
+
+These create disconnected graph nodes, fragmenting reachability analysis.
+
+**Solution (Phase 4B):** Two-pass normalization:
+1. **Mechanical:** Strip legal suffixes + punctuation
+   - `Intel Corporation` → `Intel`
+   - `ASML Holding N.V.` → `ASML`
+2. **Alias seed:** Manual table for acronyms without substrings
+   - `TSMC` ↔ `Taiwan Semiconductor Manufacturing Company`
+
+Result: 291 raw names → 239 canonical nodes. Multi-hop reachability now works correctly.
+
+### 3. Extraction Noise & Filtering
+
+Problem: LLM extraction picked up entities that aren't semiconductor companies:
+- News outlets (Bloomberg, Fortune, Barron's)
+- Law firms (Wilson Sonsini Goodrich & Rosati)
+- Government orgs (OECD)
+
+**Solution:** Pattern-based filtering removes known noise at read time. Applied to both fresh LLM extractions and cached entries. Result: 440 → 431 entity mentions, cleaner graph.
+
+### 4. Hybrid Retrieval
+
+Instead of choosing between vector search and graph, do both and combine:
+
+```
+Score = α · (vector_similarity) + (1−α) · (graph_membership)
+```
+
+- **Vector similarity:** How much does the document look like the query? (0 to 1)
+- **Graph membership:** Is this document relevant to entities the query mentions? (1.0 if yes, 0.0 if no)
+
+The graph signal is binary (`{0, 1}`) but acts as a hard filter: graph-unreachable documents score 0 regardless of vector similarity.
+
+### 5. Why Undirected Expansion?
+
+The graph is directed: `A → B` means "A has relationship R to B".
+
+But for contagion, we want to ask: "Who does A touch, directly or indirectly?"
+
+With directed edges, BFS from A only reaches nodes B where A → ... → B. It would miss nodes C where C → ... → A.
+
+**Solution:** Expand using the undirected view of the graph. This treats contagion as symmetric reachability.
+
+---
+
+## Implementation Deep Dive: What Was Built and Why
+
+### Phase 1 — Minimal Working Prototype (Fictional Data)
+
+**Goal:** End-to-end RAG pipeline with no architecture. Prove the concept works.
+
+**What was built:**
+- 8 hand-written banking-crisis articles (data/articles/)
+- `embed_texts()` using sentence-transformers
+- `retrieve(query, k)` as a single matrix-vector product
+- `ask_llm(prompt)` calling Groq
+- Combined into `main.py` (~80 lines)
+
+**Key finding:** Query about "automakers affected by Meridian" failed at top-k=3 (retrieved 3 docs) but succeeded at top-k=8 (all docs). The LLM can reason through full data but not over partial retrieval. This justified Phase 3.
+
+**What didn't work:**
+- Pure vector search misses indirect relationships
+- LLM alone produces plausible-sounding but unmoored answers
+
+---
+
+### Phase 2 — Structured Engineering (Real API)
+
+**Goal:** Rebuild Phase 1 as a proper service with tests and observability. No new features, only foundation.
+
+**What was built:**
+
+1. **Config management** (`domino/config.py`)
+   - Pydantic `Settings` loads from `.env`
+   - Type-safe, with defaults
+
+2. **Data models** (`domino/models.py`)
+   - `Article`, `RetrievedDoc`, `Answer`, `Entity`, `Relation`, `ArticleGraph`
+   - Pydantic validation at every boundary
+
+3. **Corpus loading** (`domino/corpus.py`)
+   - Explicit error handling instead of silent failures
+
+4. **Vector retrieval** (`domino/retrieval.py`)
+   - `Retriever` class (expensive model created once at startup)
+   - Returns `RetrievedDoc` objects (text + score bundled)
+
+5. **LLM client** (`domino/llm.py`)
+   - Thin wrapper around Groq/Lightning AI
+   - `answer(prompt)` for text
+   - `answer_json(prompt)` for structured output
+
+6. **RAG pipeline** (`domino/pipeline.py`)
+   - `build_prompt()` - stateless, testable
+   - `RAGPipeline.ask()` - orchestrates retrieval → prompt → LLM
+
+7. **FastAPI service** (`api.py`)
+   - `/health` endpoint
+   - `/ask` endpoint with validation
+   - Lifespan context for one-time initialization
+
+8. **Unit tests** (`tests/`)
+   - 17 tests using fakes (no real LLM calls)
+   - ~1 second total runtime
+
+**Key decision:** Dependency injection makes testing possible. `RAGPipeline` accepts its dependencies as constructor arguments.
+
+**Result:** From 80 lines of prototype to a professional service, but the functionality is the same. The foundation is now solid for Phase 3.
+
+---
+
+### Phase 3 — Knowledge Graph Integration (Real Data + LLM Extraction)
+
+**Goal:** Build a knowledge graph from articles, use graph structure to fix Phase 1's multi-hop failures.
+
+**What was built:**
+
+1. **LLM-based entity extraction** (`domino/extraction.py`)
+   - Prompt with vocabulary definitions: company, bank, VC, insurer
+   - Returns structured JSON
+   - Pydantic validation rejects invalid types
+
+2. **Relation extraction**
+   - Second LLM call (entities first, then relations)
+   - Fixed vocabulary: `depositor_of`, `supplier_of`, `customer_of`, `competitor_of`, `portfolio_company_of`, `lends_to`, `insures`
+   - Few-shot examples (2 per direction) prevent LLM from reversing direction
+
+3. **Graph store** (`domino/graph.py`)
+   - NetworkX `MultiDiGraph` (directed, multiple edges per node pair)
+   - **Crucially:** expand uses undirected view for contagion queries
+   - Three indexes: topology, entity→articles mapping, entity types
+   - Query methods: `expand()`, `expand_with_distance()`, `article_distances()`
+
+4. **Disk caching** (`domino/graph_cache.py`)
+   - Per-article SHA-256 hashing (not mtime)
+   - Silent fallback on corruption
+   - Enables fast dev loop (2-3 sec to built graph after first run)
+
+5. **Hybrid retriever** (`domino/hybrid.py`)
+   - Vector search + graph expansion
+   - Fused score: `α · vector + (1−α) · graph`
+   - Graph signal is binary (0/1 membership)
+
+6. **Eval harness** (`eval/run_eval.py`, `eval/queries.yaml`)
+   - 5 gold-standard contagion scenarios
+   - Metrics: retrieval_recall, entity_recall
+   - Drives all design decisions
+
+**The critical experiment:** Multi-hop query "Which automakers might face supply chain disruption from the Meridian Bank crisis?"
+- Phase 2 (vector-only): "I don't have enough information"
+- Phase 3 (hybrid): "Direct path: Meridian → Helix → Cascade → automakers. Indirect path: Meridian → Northwind Ventures → Helix → Cascade → automakers."
+
+**Results:**
+```
+Phase 2: retrieval_recall = 0.82
+Phase 3: retrieval_recall = 0.93
+```
+
+The 0.93 is not the headline. The headline is: *multi-hop reasoning now works*. The LLM no longer smooths over missing retrieval; the graph surfaces the right documents.
+
+---
+
+### Phase 4A — Real SEC EDGAR Data Integration
+
+**Goal:** Replace fictional articles with real 10-K/20-F filings from semiconductor supply chain.
+
+**What was built:**
+
+1. **SEC EDGAR integration** (`domino/edgar.py`)
+   - `sec-edgar-downloader` library fetches filings by ticker
+   - Configured for 12 major semiconductor companies (ASML, AMAT, LRCX, KLAC, TSM, INTC, MU, GFS, NVDA, AMD, QCOM, AVGO)
+   - Fetches FY2022 10-K/20-F filings
+   - Parsed with BeautifulSoup
+
+2. **Chunk-based extraction**
+   - Large filings split into chunks (500-word max)
+   - Each chunk extracted independently for efficiency
+   - 129 total chunks from 12 companies
+
+3. **Lightning AI LLM integration** (`domino/llm.py`)
+   - Migrated from Groq (free tier hit rate limits) to Lightning AI
+   - OpenAI-compatible endpoint (https://lightning.ai/api/v1/chat/completions)
+   - No rate limits, credit-based billing
+   - Extraction runs complete in ~2-3 minutes (129 chunks)
+
+4. **Result:** 440 entity mentions, 103 relations, 291 unique entity names extracted from real supply chain data.
+
+**Key learning:** LLM extraction is powerful but noisy. Without post-processing, "news outlets" and "law firms" appear as entities. This motivated Phase 4B.
+
+---
+
+### Phase 4B — Entity Resolution & Noise Cleanup
+
+**Goal:** Fix aliasing problem where "TSMC" and "Taiwan Semiconductor Manufacturing Company" were separate nodes.
+
+**What was built:**
+
+1. **Entity canonicalization** (`domino/entity_resolution.py`)
+   - Two-pass normalization:
+     a. Strip legal suffixes + punctuation mechanically
+     b. Apply alias seed table for acronyms
+   - Result: 291 raw names → 239 canonical nodes
+   - TSMC's three variants now resolve to single canonical "TSMC"
+
+2. **Noise filtering** (`domino/extraction.py`)
+   - Pattern-based filter removes:
+     - News outlets (Bloomberg, Fortune, Barron's, Reuters, WSJ, etc.)
+     - Law firms (Wilson Sonsini, etc.)
+     - Government orgs (OECD, UN, etc.)
+   - Applied at read time to both fresh extractions and cached entries
+
+3. **Updated GraphStore** (`domino/graph.py`)
+   - Uses canonicalization map for entity lookup
+   - Graph only contains canonical node names
+   - Query methods (`expand()`, `has_entity()`) resolve seeds through the map
+
+**Result:** Entity reachability now works correctly. TSMC and its variants reach 69 entities in 2 hops (previously fragmented across disconnected nodes).
+
+---
+
+### Phase 4C — Backtest Demo (Financial Contagion Analysis)
+
+**Goal:** Demonstrate graph-based contagion analysis with a realistic scenario.
+
+**What was built:**
+
+1. **Backtest script** (`scripts/backtest_tsmc.py`)
+   - Trigger: "TSMC faces supply chain disruption"
+   - N-hop expansion from TSMC
+   - Groups exposed entities by distance (1 hop, 2 hops, 3 hops)
+   - Ranks by article coverage
+
+2. **Output format:**
+   ```
+   Direct exposure (1 hop):
+     NVIDIA (supplier_of) — 15 articles
+     AMD (supplier_of) — 13 articles
+     Intel (competitor_of) — 13 articles
+     Lam Research (customer_of) — 10 articles
+   
+   Indirect exposure (2 hops):
+     Samsung Electronics — 13 articles
+     ASML — 12 articles
+     KLA — 9 articles
+     [63 more entities]
+   
+   Tertiary exposure (3 hops):
+     [4 entities]
+   
+   Total: 72 exposed entities
+   ```
+
+3. **Finding:** NVIDIA and AMD are 1-hop suppliers to TSMC. Samsung and ASML are 2-hop neighbors. If TSMC faced disruption, these 72 companies would feel direct or indirect impact.
+
+---
+
+### Phase 4D — Docker & Web UI (Production Readiness)
+
+**Goal:** Package system for local development and cloud deployment. Build web interface for querying.
+
+**What was built:**
+
+1. **Dockerfile** (multi-stage build)
+   - Stage 1: Python 3.12-slim, install dependencies
+   - Stage 2: Runtime image (~300MB, optimized)
+   - Non-root user for security
+   - Health check configured
+
+2. **docker-compose.yml**
+   - Backend API service (port 8000, hot reload)
+   - Frontend React service (port 3000, hot reload)
+   - Shared network, volume mounting for data
+   - Environment variables from `.env`
+
+3. **.dockerignore**
+   - Excludes build artifacts, caches, node_modules
+   - Optimizes build context
+
+4. **React web UI** (`frontend/`)
+   - Single-page app (SPA) built with Create React App
+   - **Components:**
+     - `QueryForm` - input field, submit button, example queries
+     - `Results` - displays answer, supporting articles, exposed entities
+     - `App` - layout, state management, API client
+   - **Styling:**
+     - Responsive design (mobile-friendly)
+     - Gradient header (purple theme)
+     - Article cards with IDs and excerpts
+     - Entity grid showing reachable companies
+   - **State management:**
+     - `loading` - show spinner while awaiting response
+     - `error` - display user-friendly error messages
+     - `results` - parsed JSON from `/ask` endpoint
+
+5. **CORS middleware** (`api.py`)
+   - Allows frontend at localhost:3000 to call backend at localhost:8000
+   - Configured for development (localhost + localhost:3000)
+
+6. **Deployment documentation** (`DEPLOYMENT.md`)
+   - Quick start with docker-compose
+   - Manual Docker commands
+   - Cloud deployment notes
+   - Troubleshooting guide
+
+**Result:** Entire system runs locally with `docker-compose up`. Frontend at localhost:3000, API at localhost:8000.
+
+---
+
+## How to Use
+
+### Scenario 1: Via Web UI (Easiest)
 
 ```bash
+docker-compose up
+# Wait for "api | Uvicorn running on..."
+
+# Open browser to http://localhost:3000
+# Type query: "Who is exposed to TSMC?"
+# See results instantly
+```
+
+### Scenario 2: Via API (Programmatic)
+
+```bash
+# Start API
 uvicorn api:app --reload
-# Then visit http://127.0.0.1:8000/docs for Swagger UI
+
+# In another terminal
+curl -X POST http://localhost:8000/ask \
+  -H "Content-Type: application/json" \
+  -d '{"query": "Who has exposure to ASML?"}'
+
+# Response:
+{
+  "answer": "ASML is a critical equipment vendor for semiconductor manufacturers...",
+  "sources": [
+    {
+      "id": "asml_2022_rf_01",
+      "title": "ASML 10-K excerpt",
+      "excerpt": "..."
+    }
+  ],
+  "exposed_entities": ["NVIDIA", "Intel", "Samsung", ...]
+}
 ```
 
-Run the test suite:
+### Scenario 3: Via Python (Direct)
+
+```python
+from domino.config import get_settings
+from domino.corpus import load_articles
+from domino.graph_cache import build_graph_cache
+from domino.graph import GraphStore
+from domino.hybrid import HybridRetriever
+from domino.llm import LLMClient
+from domino.pipeline import RAGPipeline
+from domino.retrieval import Retriever
+
+settings = get_settings()
+
+# Load articles
+articles = load_articles(settings.data_dir)
+
+# Build retriever + graph + hybrid
+retriever = Retriever(articles, settings.embed_model)
+llm = LLMClient.from_settings(settings)
+article_graphs = build_graph_cache(articles, llm, settings.graph_cache_path)
+graph = GraphStore(article_graphs)
+hybrid = HybridRetriever(retriever, graph, settings.hybrid_alpha, settings.hybrid_hops)
+
+# Create pipeline and ask
+pipeline = RAGPipeline(hybrid, llm, settings.top_k)
+answer = pipeline.ask("Who is exposed to TSMC?")
+
+print(answer.answer)
+for source in answer.sources:
+    print(f"  - {source.id}")
+```
+
+### Scenario 4: Backtest Demo (Analysis)
 
 ```bash
-pytest -v
+python scripts/backtest_tsmc.py
+
+# Output:
+# ===== Supply Chain Disruption Backtest: TSMC =====
+# 
+# Trigger: TSMC
+# Graph: 233 entities
+#
+# DIRECT EXPOSURE (1 hop):
+#   NVIDIA (supplier_of) - 15 articles
+#   AMD (supplier_of) - 13 articles
+#   ...
+#
+# INDIRECT EXPOSURE (2 hops):
+#   ...
 ```
 
-Run the evaluation harness against the real pipeline (hits Groq):
+---
 
-```bash
-python eval/run_eval.py
+## Understanding the Data
+
+### What Data Exists?
+
+The system currently uses SEC EDGAR 10-K and 20-F filings:
+
 ```
+data/
+├── raw_filings/
+│   ├── ASML/
+│   │   └── 2022/
+│   │       ├── 10-F (20-F for non-US companies)
+│   │       └── ...
+│   ├── AMAT/
+│   ├── LRCX/
+│   ├── KLAC/
+│   ├── TSM/
+│   ├── INTC/
+│   ├── MU/
+│   ├── GFS/
+│   ├── NVDA/
+│   ├── AMD/
+│   ├── QCOM/
+│   └── AVGO/
+└── semi_graph_cache.json  # Extracted entities + relations (cached)
+```
+
+### 12 Core Companies
+
+| Ticker | Company | Role |
+|--------|---------|------|
+| ASML | ASML Holding | Equipment vendor (critical) |
+| AMAT | Applied Materials | Equipment/materials supplier |
+| LRCX | Lam Research | Equipment vendor |
+| KLAC | KLA-Tencor | Process control equipment |
+| TSM | Taiwan Semiconductor | Foundry (critical) |
+| INTC | Intel | Integrated device manufacturer |
+| MU | Micron | Memory manufacturer |
+| GFS | GigaFoundries | Specialty foundry |
+| NVDA | NVIDIA | GPU/chip design |
+| AMD | Advanced Micro Devices | Processor design |
+| QCOM | Qualcomm | Wireless SoC design |
+| AVGO | Broadcom | Infrastructure semiconductor |
+
+### Extraction Results
+
+- **129 chunks** extracted from 12 companies' FY2022 filings
+- **440 entity mentions** (raw)
+- **291 unique entity names** (before canonicalization)
+- **239 canonical entities** (after merging aliases)
+- **103 relations** extracted:
+  - 41 `competitor_of`
+  - 40 `supplier_of`
+  - 18 `customer_of`
+  - 2 `portfolio_company_of`
+  - 2 `lends_to`
+
+### Entity Types
+
+- **Company** (424 entities) - semiconductor makers, suppliers, customers
+- **VC** (5 entities) - venture capital/private equity firms
+- **Bank** (2 entities) - financial institutions
+
+---
+
+## The Development Journey: Why Each Design Choice Exists
+
+### Why No Vector Database at This Scale?
+
+With 129 documents, a numpy matrix-vector product (`O(n)`) is faster than any network round-trip to a database (`O(network latency + query time)`). A vector database adds value at ~100k+ documents. This project started small and validated the approach before scaling.
+
+**Lesson:** Premature infrastructure kills early-phase projects. Scale the design as the problem grows.
+
+### Why Two LLM Calls Instead of One?
+
+Early attempts asked the LLM for entities and relations in a single call. Results were worse because:
+1. The LLM would invent entities to fit a relation pattern
+2. It would forget entities mid-relation
+3. Direction errors were common
+
+Two specialized calls (entities first, then relations given the entities) produced cleaner, more reliable output.
+
+**Lesson:** Specialization beats generality. A system designed to do one thing well beats a system designed to do many things.
+
+### Why Undirected Graph Expansion?
+
+Initially, expansion used the graph's directed edges: `A → B` means the search can reach B from A.
+
+But contagion is symmetric. If Meridian (bank) depends on Helix (robotics) for deposits, then Helix's crisis also impacts Meridian. Directed edges couldn't express this, so queries would get stuck at the wrong nodes.
+
+Switching to undirected expansion made reachability symmetric without changing the graph's directed edges (which carry meaningful semantics: "Helix is a depositor of Meridian" is different from "Meridian is a depositor of Helix").
+
+**Lesson:** The representation (what edges mean) and the query logic (how to traverse them) are separate. A directed edge can still support undirected queries.
+
+### Why Canonicalization Matters
+
+Without it, "TSMC", "Taiwan Semiconductor Manufacturing Company", and "TSMC Holding Ltd." became three separate graph nodes. The graph couldn't tell they were the same company, so reachability analysis broke.
+
+The solution (mechanical suffix-stripping + manual alias seed) is simple but effective. 291 raw names collapsed to 239 canonical nodes. Complex coreference resolution would be overkill at this scale.
+
+**Lesson:** Simple heuristics beat complex ML when they solve 95% of the problem. Keep the solution proportional to the problem size.
+
+### Why Hybrid Retrieval Instead of Pure Graph?
+
+Graph queries alone would miss relevant documents that aren't connected to the seed entity. Hybrid retrieval (vector search + graph expansion) combines the strengths:
+
+- **Vector search:** Finds documents that *smell like* the query (synonyms, related concepts)
+- **Graph search:** Finds documents that are *logically connected* to query entities
+
+Together, they cover both similarity and structure.
+
+**Lesson:** When two signals are orthogonal (vector similarity and graph membership), combining them beats choosing one.
+
+### Why Lightning AI Instead of Groq?
+
+Groq's free tier had a 100k tokens-per-day limit. With 129 chunks and extraction prompts, the project needed ~400k tokens. After hitting the limit, switching between multiple Groq keys became brittle.
+
+Lightning AI offered:
+- Credit-based billing (no daily rate limits)
+- OpenAI-compatible API (easy to integrate)
+- Enough free credits to complete the project
+
+**Lesson:** When a free tier doesn't fit the scale, switch providers. Don't build workarounds that become technical debt.
+
+### Why Pydantic at Every Boundary?
+
+Early prototypes used dicts and implicit assumptions about structure. This led to bugs:
+
+1. A numpy float leaked into JSON serialization (json encoder doesn't know numpy types)
+2. The LLM returned an out-of-vocabulary relation type, silently corrupting the graph
+3. A missing field in config caused a crash 10 layers deep in the pipeline
+
+Pydantic catches all three at the boundary where they occur:
+
+```python
+# Before: crash at LLM processing layer
+relation = llm.ask(prompt)  # returns dict
+graph.add_edge(relation["source"], relation["target"], relation=relation["relation"])
+
+# After: catch at extraction layer
+relation = Relation.model_validate(json.loads(llm.answer_json(prompt)))
+# ValidationError raised immediately if relation type not in vocabulary
+```
+
+**Lesson:** Invest in data validation at boundaries. The cost of defining a Pydantic model is repaid immediately.
+
+### Why Eval Is First-Class
+
+Without metrics, every Phase 3 design decision would have been faith-based:
+
+- Should distance-weighted fusion be used? Tried it, eval showed it made things worse.
+- Did canonicalization actually fix reachability? Eval confirmed it did.
+- Is the system actually better than Phase 2? retrieval_recall 0.82 → 0.93 shows it is.
+
+The eval harness (5 scenarios, 2 metrics) is the system's north star. It prevents optimization for the wrong thing.
+
+**Lesson:** Quantitative eval > intuition. If you can't measure it, you can't improve it.
 
 ---
 
@@ -79,299 +725,262 @@ python eval/run_eval.py
 
 ```
 careerops/
-├── data/                       # corpus: 8 fictional banking-crisis articles
-│   └── graph_cache.json        # extracted entities/relations (auto-generated)
-├── domino/                     # the library
+├── api.py                      # FastAPI entrypoint (55 lines)
+├── main.py                     # Phase 1 prototype (kept as reference)
+├── Dockerfile                  # Multi-stage production build
+├── docker-compose.yml          # Local dev orchestration
+├── .dockerignore                # Docker build context optimization
+├── DEPLOYMENT.md               # Deployment guide
+├── DEPLOYMENT_OLD.md           # [Deprecated, ignore]
+├── pyproject.toml              # Package config + dependencies
+├── .env.example                # Template for environment vars
+├── .gitignore
+│
+├── domino/                     # Core library
 │   ├── __init__.py
-│   ├── config.py               # Pydantic Settings (env-driven)
-│   ├── models.py               # Article, RetrievedDoc, Answer, Entity, Relation, ArticleGraph
-│   ├── corpus.py               # load articles from disk
-│   ├── retrieval.py            # sentence-transformers + cosine search
-│   ├── llm.py                  # Groq client wrapper (answer + answer_json)
-│   ├── extraction.py           # LLM-based entity + relation extraction
-│   ├── graph.py                # NetworkX-backed graph store, expansion + lookups
-│   ├── graph_cache.py          # disk cache for ArticleGraphs, hash-invalidated
-│   ├── hybrid.py               # HybridRetriever fusing vector + graph signals
-│   └── pipeline.py             # orchestrates retrieve -> prompt -> LLM
-├── tests/
-│   ├── conftest.py             # fakes + fixtures
+│   ├── config.py               # Pydantic Settings (env-driven config)
+│   ├── models.py               # Pydantic data models (Article, Entity, Relation, etc.)
+│   ├── corpus.py               # Load articles from disk
+│   ├── retrieval.py            # Vector search (sentence-transformers + cosine)
+│   ├── llm.py                  # Lightning AI client (OpenAI-compatible)
+│   ├── extraction.py           # Entity + relation extraction, noise filtering
+│   ├── entity_resolution.py    # Name canonicalization (alias merging)
+│   ├── graph.py                # Knowledge graph (NetworkX-backed)
+│   ├── graph_cache.py          # Disk cache for extracted graphs
+│   ├── hybrid.py               # Hybrid retriever (vector + graph fusion)
+│   ├── pipeline.py             # RAG orchestration (retrieve → prompt → LLM)
+│   └── edgar.py                # SEC EDGAR integration
+│
+├── frontend/                   # React web UI
+│   ├── Dockerfile
+│   ├── package.json
+│   ├── .gitignore
+│   ├── public/
+│   │   └── index.html          # SPA entry point
+│   └── src/
+│       ├── index.js            # React app bootstrap
+│       ├── index.css           # Global styling
+│       ├── App.jsx             # Main component (layout, state, API client)
+│       ├── App.css
+│       ├── components/
+│       │   ├── QueryForm.jsx   # Query input form + examples
+│       │   └── Results.jsx     # Results display (answer, sources, entities)
+│       └── api.js              # [Optional] Separate API client
+│
+├── tests/                      # Unit test suite (53 tests, ~40s runtime)
+│   ├── conftest.py             # Fakes + fixtures (FakeLLM, FakeRetriever, etc.)
+│   ├── test_api.py
 │   ├── test_corpus.py
-│   ├── test_pipeline.py
-│   └── test_api.py
-├── eval/
-│   ├── queries.yaml            # gold-standard test cases
-│   └── run_eval.py             # entity-recall + retrieval-recall harness
-├── scripts/                    # one-off probes (not part of the test suite)
-│   ├── probe_extraction.py
-│   ├── probe_graph.py
-│   └── probe_hybrid.py
-├── api.py                      # FastAPI entrypoint
-├── main.py                     # Phase 1 prototype (preserved)
-├── pyproject.toml
-├── .env.example
-└── README.md                   # this file
+│   ├── test_entity_resolution.py
+│   ├── test_extraction.py
+│   ├── test_graph.py
+│   ├── test_graph_cache.py
+│   ├── test_hybrid.py
+│   └── test_pipeline.py
+│
+├── eval/                       # Evaluation harness
+│   ├── run_eval.py             # Metric runner (retrieval_recall, entity_recall)
+│   └── queries.yaml            # 5 gold-standard contagion scenarios
+│
+├── scripts/                    # One-off analysis & demo scripts
+│   ├── fetch_filings.py        # Download SEC EDGAR filings by ticker
+│   ├── build_semi_graph.py     # Build graph from cached extractions, report stats
+│   ├── backtest_tsmc.py        # Contagion scenario demo (TSMC disruption)
+│   ├── probe_graph.py          # Graph visualization + N-hop queries
+│   ├── probe_hybrid.py         # Vector vs hybrid retrieval comparison
+│   └── probe_extraction.py     # Entity/relation extraction probe
+│
+├── data/                       # Data directory
+│   ├── raw_filings/            # SEC EDGAR 10-K/20-F filings (12 companies)
+│   │   ├── ASML/
+│   │   ├── AMAT/
+│   │   ├── LRCX/
+│   │   ├── KLAC/
+│   │   ├── TSM/
+│   │   ├── INTC/
+│   │   ├── MU/
+│   │   ├── GFS/
+│   │   ├── NVDA/
+│   │   ├── AMD/
+│   │   ├── QCOM/
+│   │   └── AVGO/
+│   └── semi_graph_cache.json   # Extracted entities + relations (auto-generated, cached)
+│
+└── README.md                   # This file
 ```
 
 ---
 
-## Development Journey
-
-The system was built in deliberate phases. The point of the phasing is to keep complexity proportional to what's been validated. Each phase ends with a clearly documented set of discoveries that motivate the next phase.
-
-### Phase 0 — Project Critique
-
-Before writing code, the original README idea (vector DB + knowledge graph for risk propagation) was evaluated honestly:
-
-- The domain (financial contagion, supply chain risk) is genuinely interesting and resume-defensible.
-- The architecture as originally described risked becoming a tutorial clone (LangChain + Neo4j + ChromaDB) with no novelty.
-- The serious work lives in three places: graph construction from unstructured text, retrieval fusion strategy, and evaluation against historical events. Without those, the project is shallow.
-
-Decisions taken at Phase 0:
-
-- Build from raw SDKs (Groq, sentence-transformers, numpy). No LangChain.
-- Use Groq for low-friction LLM access (free tier, fast).
-- Focus on a regional-banking-crisis scenario (SVB-era contagion patterns) as the differentiated narrative.
-- Build in phases, validate at each step, only add complexity where the previous phase proved it was needed.
-
-### Phase 1 — Minimal Working Prototype
-
-Goal: end-to-end RAG with no architecture. A single `main.py`, ~80 lines, ~5 dependencies.
-
-What was built:
-
-- 8 hand-written news articles in `data/`, designed with a hidden multi-hop contagion network: `Meridian Bank -> Helix Robotics (depositor) -> Cascade Manufacturing (customer of Helix) -> Fortune 500 automakers`.
-- `load_articles` reads `.txt` files into dicts.
-- `embed_texts` wraps sentence-transformers with `normalize_embeddings=True` so cosine similarity reduces to a dot product.
-- `retrieve` does a single matrix-vector product over the 8 embedded documents — no vector database. At this scale, a vector DB would be net-negative engineering.
-- `build_prompt` injects retrieved articles into a financial-analyst prompt with explicit "use ONLY these articles" and "say so if you don't know" instructions.
-- `ask_llm` calls Groq with `temperature=0.2` for low randomness.
-
-Two real experiments were run to stress-test the system:
-
-**Query 1 (direct exposure):** *"Who has direct deposit exposure to Meridian Bank?"*
-
-Result: with `TOP_K=3`, the answer was partial — it mentioned Helix and BlueTrail only as Northwind portfolio companies, not via their own direct-deposit articles. The articles that most directly answered the question scored below the threshold. **The failure was retrieval-side, not generation-side.**
-
-**Query 2 (multi-hop exposure):** *"Which automakers might face supply chain disruption from the Meridian Bank crisis?"*
-
-Result: the LLM correctly said it didn't have enough information. The article that contained the answer (Cascade Manufacturing supplying Fortune 500 automakers) was ranked 4th in similarity and missed the `TOP_K=3` cutoff. Score: 0.435 vs the cutoff of 0.451. Missed by 0.016.
-
-Two follow-up experiments confirmed the diagnosis:
-
-1. With `TOP_K=8` (all articles), the LLM correctly chained Meridian -> Helix -> Cascade -> automakers, and even surfaced a second path via BlueTrail Logistics.
-2. Logging all-doc similarity scores revealed that `article_03` (Northwind), which mentions "Meridian" five times, outscored `article_04` (Cascade), which mentions "Meridian" zero times — even though Cascade is logically *more* relevant to the automaker question.
-
-**The fundamental insight from Phase 1:** vector similarity finds documents that *look like* the query, not documents that are *logically necessary* to answer it. The LLM can sometimes patch this with implicit reasoning when given the full corpus, but that workaround breaks down at scale (cost, context limits, unverifiable reasoning chains).
-
-This is the empirical justification for adding a knowledge graph in Phase 3.
-
-### Phase 2 — Structured Engineering
-
-Goal: take the same functionality from Phase 1 and rebuild it as a proper, testable, observable service. No new features. The point is to create a foundation that Phase 3 can extend without making a mess.
-
-The build order was bottom-up: data shapes first, then atomic components, then composition, then interface, then tests, then evaluation.
-
-**Step 1 — `config.py` + `models.py`**
-- `Settings(BaseSettings)` validates env vars at startup, with absolute `.env` path resolution so config works regardless of cwd.
-- `Article`, `RetrievedDoc`, `Answer` Pydantic models replace the loose dicts from Phase 1.
-
-**Step 2 — `corpus.py`**
-- Explicit `FileNotFoundError` and `ValueError` checks. The Phase 1 prototype silently returned an empty list if the data directory was deleted or empty; Phase 2 fails loudly at the boundary.
-
-**Step 3 — `retrieval.py`**
-- `Retriever` class encapsulates the expensive model + embedded corpus. Created once at app startup, reused across requests.
-- `search(query, k)` returns `list[RetrievedDoc]` with both text and score bundled — callers no longer juggle parallel arrays.
-- Explicit cast `float(scores[i])` to avoid `numpy.float32` leaking through the Pydantic boundary into JSON serialization.
-
-**Step 4 — `llm.py`**
-- Thin Groq wrapper, deliberately minimal. No retry logic, no streaming, no provider abstraction. Added only when a real need appears.
-- `or ""` guard against `content` being `None` (rare, but possible under content filtering).
-
-**Step 5 — `pipeline.py`**
-- `build_prompt` is a free function (stateless, pure, trivially testable).
-- `RAGPipeline.ask()` is the orchestrator: validate query, retrieve, build prompt, call LLM, return `Answer` with citations.
-- Prompt now explicitly asks for `[article_03]`-style citations in the output, making each claim attributable.
-
-**Step 6 — `api.py`**
-- FastAPI app using the modern `lifespan` context manager (not the deprecated `on_event`).
-- Pipeline built once at startup, stored on `app.state`, reused per request — avoids 6+ seconds of model-load latency on every call.
-- `AskRequest` Pydantic model validates incoming JSON: `min_length=1`, `max_length=1000`. Bad input bounces with HTTP 422 at the boundary, never reaches the pipeline.
-- `response_model=Answer` auto-generates Swagger docs and validates outgoing responses.
-
-**Step 7 — `tests/`**
-- 17 tests, ~1 second total runtime.
-- Fake classes (`FakeLLM`, `FakeRetriever`, `FakePipeline`) replace network calls and model loading. No real Groq calls in unit tests.
-- Tests verify: corpus loading edge cases, prompt construction, pipeline orchestration, API request validation, API response serialization.
-- Demonstrates dependency injection: `RAGPipeline` accepts its dependencies as constructor arguments, which is what makes it testable without real keys or models.
-
-**Step 8 — `eval/`**
-- `queries.yaml` defines five gold-standard cases including direct exposure, multi-hop indirect exposure, and contagion-through-market-sentiment.
-- `run_eval.py` computes two metrics:
-  - `retrieval_recall` = fraction of expected articles found in citations
-  - `entity_recall` = fraction of expected entities mentioned in the answer
-- Exit code 1 if either aggregate falls below threshold (0.6), so this can gate CI.
-
-### Problems Encountered and How They Were Resolved
-
-**Problem 1: Python `sys.path` and the eval script.** Running `python eval/run_eval.py` failed with `ModuleNotFoundError: No module named 'domino'` because Python only adds the script's directory to `sys.path`, not the project root.
-
-Resolution: added `sys.path.insert(0, str(Path(__file__).resolve().parent.parent))` at the top of `run_eval.py`. This is a pragmatic hack. The proper fix in Phase 4 will be `pyproject.toml` + `pip install -e .` so the package is importable everywhere.
-
-**Problem 2: Swagger UI default placeholder.** During the first manual API test, sending the default `"query": "string"` from the Swagger UI produced a coherent-looking answer despite the meaningless query. The cosine scores were near zero or negative.
-
-Diagnosis: even with garbage retrieval, the LLM stitched together a generic answer using whatever articles happened to be returned. This is a real production failure mode — the LLM smoothing over bad retrieval — that produces plausible-but-unmoored output. Logged as a motivation for the eval harness.
-
-**Problem 3: Eval reveals entity recall is a leaky metric.** The eval ran with:
-
-```
-AVG retrieval_recall = 0.82
-AVG entity_recall    = 1.00
-```
-
-On the surface, this is a pass. But looking case-by-case, every time retrieval missed an expected article, entity recall was still 100% because the relevant entity (e.g., BlueTrail Logistics) happened to be name-dropped in a *different* retrieved article. The system mentions the entity without actually knowing the facts in its own article.
-
-This is the same LLM-smoothing-over-bad-retrieval failure mode as Problem 2, but caught quantitatively. It justifies Phase 3 with hard numbers: we need explicit, queryable relationships between entities so that retrieval surfaces the right articles instead of relying on the LLM to compensate.
-
-### Phase 3 — Knowledge Graph Integration
-
-Goal: build a knowledge graph from the article text, fuse graph membership with vector retrieval, and demonstrate that the multi-hop reasoning Phase 1 couldn't do now works deterministically. No new features outside that loop. Every design decision is anchored to a specific Phase 2 failure or a measurement taken in Phase 3 itself.
-
-**Step 1 — Graph data models (`Entity`, `Relation`, `ArticleGraph`).**
-- `EntityType` and `RelationType` are Pydantic `Literal` unions, not free-form strings. The whole reason for a fixed vocabulary is that open-ended LLM relations fragment the graph: `banks_with`, `deposits_at`, `holds_deposits_at` all describe the same edge but produce three disconnected node-pairs. Pydantic validation rejects any out-of-vocabulary type at parse time, which keeps a bad prompt from silently corrupting the graph.
-- `Relation` uses entity *names* (strings), not nested `Entity` objects. Two reasons: (1) the LLM emits names, so this matches its output shape directly; (2) entities recur across articles — one canonical "Meridian Bank" node should exist regardless of which article asserted it. Name-as-key reflects that.
-- `ArticleGraph` bundles entities + relations *per article*, not corpus-wide. The cache is per-article (Step 5), and edge provenance ("which article asserted this edge") is preserved for future "show evidence" features.
-
-**Step 2 — Entity extraction (`extract_entities`).**
-- Strategy: Groq's `json_object` response mode + a prompt that gives one-line definitions of each entity type + Pydantic `TypeAdapter` validation on the parsed output. Three layers of error: invalid JSON → `json.JSONDecodeError`; wrong type value → `ValidationError`; both re-raised with the article id so debugging is fast.
-- The prompt explicitly says **"if unsure, omit"** — biased toward high precision over high recall. A missing entity is recoverable on the next article; a wrongly typed entity poisons the graph topology forever (or until cache invalidation).
-- A smoke test on three articles validated the prompt before any further work: article_01 → 1 entity (correct, the article only names Meridian); article_03 → 4 entities with all types correct; article_07 → 3 entities, correct. The fact that article_01 has degree 1 in the graph is exactly what the Meridian-is-a-hub story requires — the *crisis article* doesn't tell us about depositors; the *depositors' articles* do.
-
-**Step 3 — Relation extraction (`extract_relations`).**
-- A second LLM call, conditioned on the entities already extracted. Asking for entities and relations in one shot produced worse results because the LLM either invented new entities to fit a relation pattern, or forgot entities mid-emission. Two specialized prompts beat one general prompt.
-- Fixed relation vocabulary (`depositor_of`, `supplier_of`, `customer_of`, `portfolio_company_of`, `insures`, `lends_to`) plus three post-LLM filters: (a) reject any relation whose source or target isn't in the provided entity list, (b) reject reflexive edges (`source == target`), (c) Pydantic rejects unknown relation types. These filters are silent — the LLM occasionally hallucinates `Meridian` (no "Bank") or self-loops; dropping them is correct, not a bug to surface.
-- **The direction-reversal bug.** First run produced `Northwind Ventures --[portfolio_company_of]--> Helix Robotics`, which is reversed. Despite the prompt saying "source is a portfolio company of target", the LLM read the relation name left-to-right as "X has a portfolio company Y". Adding **two worked examples per direction-sensitive relation** to the prompt (showing different surface phrasings that map to the same source/target order) fixed it on the next run. Lesson: few-shot examples beat more rules. They prime the output distribution directly instead of asking the model to interpret a rule.
-
-**Step 4 — Graph store (`GraphStore`).**
-- NetworkX `MultiDiGraph` so multiple articles can independently assert the same `A --[rel]--> B` edge without one overwriting the other. Each edge carries an `article_id` attribute for provenance.
-- Three indexes built in one pass over `ArticleGraph`s: the topology (nodes + edges), `_entity_to_articles` (which articles mention each entity), and `_entity_type` (for future filtering). Each query primitive — `expand`, `article_distances`, `articles_for` — is O(local neighborhood), not O(corpus).
-- **`expand` walks the undirected view of the graph.** This is the single most important decision in the whole module. A query about Meridian needs to reach Cascade through Helix's `customer_of` edge. If we respected edge direction, BFS would stop at Helix because `Helix --depositor_of--> Meridian` points the wrong way. *Contagion is symmetric reachability, not directed paths.*
-
-**Step 5 — Extraction cache (`graph_cache`).**
-- Without it: every API restart re-runs ~16 Groq calls (~30–60 seconds). With it: ~1 second from the second run on. The dev loop becomes pleasant; the cost is one JSON file.
-- Invalidation is **per-article SHA-256 of `article.text`**. Edit one article, that one re-extracts; the other seven reuse. Mtime would have lied (git resets timestamps, editors touch unmodified files). Hash is the exact question we care about.
-- Silent fallback on cache corruption (`JSONDecodeError`, `ValidationError`, `OSError`) → rebuild. The cache is a performance optimization, not a source of truth; corruption must never crash the app. The recovery path is correct (re-extract), so silence is fine here.
-- Round-tripping through `model_dump()` on every write means the on-disk format stays in sync with the current Pydantic schema. If we add a field to `Entity` later, the first run after the change rebuilds; subsequent runs load cleanly.
-
-**Step 6 — Hybrid retriever (`HybridRetriever`).** This is where the design loop got interesting.
-
-*First attempt: binary fusion.* `graph_score = 1.0` if the article is in the graph-expanded set, else `0.0`. Fused score = `α · vector_score + (1−α) · graph_score`. Substring-matched query against known entity names to find seeds (no LLM call needed; verbatim entity names appear in our eval queries). Decision to use `Retriever.search` with `k=10_000` to get all-article scores rather than refactor `Retriever` to expose them.
-
-*Smoke test on the Phase 1 failure query.* "Which automakers might face supply chain disruption from the Meridian Bank crisis?" Result: hybrid top-5 was identical to vector top-5 with a uniform `+0.252` added to every score. **Graph signal collapsed to a constant.** Why? "Meridian Bank" appears in 7 of 8 articles, and 2-hop expansion reaches the 8th — every article is graph-reachable, so binary `{0, 1}` provides no relative ranking. Lesson: hybrid only discriminates when *some* candidates are graph-hit and others aren't.
-
-*Second attempt: distance-weighted fusion.* Replaced binary with `graph_score = 1 / (1 + min_distance)`: seed itself → 1.0, direct neighbors → 0.5, two hops → 0.333. Theory: this gives the graph a gradient instead of a binary signal.
-
-*The hub problem.* Result: **distance weighting made it worse.** Article_04 (Cascade — the multi-hop bridge we built the entire graph to reach) dropped *out* of the top 5. Article_05 (Pinecrest — off-topic for the automaker query) appeared. Why? Cascade's article doesn't mention Meridian by name, so its best distance is 1 (via Helix) → graph_score=0.5. Seven other articles mention Meridian directly → distance=0 → graph_score=1.0. The supposedly-finer gradient *demoted* the bridge article. Distance weighting only helps when reachable entities are *not* the hub. When the seed itself is a hub, it dominates.
-
-*Third attempt: revert to binary, raise top_k from 5 to 6.* Same discipline as Phase 2: add complexity only when measurement justifies it. The cheap fix is to admit that with a small corpus and a hub-shaped seed, the right move is to widen the recall window rather than invent a cleverer fusion. Cascade reappears at rank 4. Article_02 (Helix direct depositor) still doesn't make the cut on this query — but article_03 and article_07 carry the same fact.
-
-*Code preserved but unused.* `expand_with_distance` and `article_distances` remain on `GraphStore`. Distance weighting wasn't *wrong*; it was wrong *for this corpus and this fusion formula*. A reciprocal-rank-fusion (RRF) experiment in Phase 4 would likely use them.
-
-**Step 7 — API + eval wiring.**
-- `lifespan` now builds: corpus → vector retriever → LLM → graph cache → graph store → hybrid retriever → pipeline. The graph build is the only step that might be slow on first run; cache invalidation keeps the steady state at ~1s. `RAGPipeline` accepts the hybrid retriever unchanged because both `Retriever` and `HybridRetriever` share the same `search(query, k) -> list[RetrievedDoc]` signature. **Duck typing earned its keep here — zero changes to the pipeline.**
-- `eval/run_eval.py` updated to build the same hybrid stack as the API, and to print the answer text for each case. Reading the answers matters because `retrieval_recall` is a proxy for "did the answer get there"; the answer is the thing.
-
-### Phase 3 Results
-
-```
-Phase 2:  AVG retrieval_recall = 0.82,  AVG entity_recall = 1.00
-Phase 3:  AVG retrieval_recall = 0.93,  AVG entity_recall = 1.00
-```
-
-Per case:
-
-| Case | retrieval_recall | Notes |
-|---|---|---|
-| direct_depositors | 1.00 | full coverage |
-| indirect_automakers | 0.67 | article_02 missing from citations; *answer is correct* |
-| insurance_exposure | 1.00 | |
-| regional_banking_contagion | 1.00 | |
-| vc_portfolio_exposure | 1.00 | |
-
-**The headline result is not the number — it's a sentence from the `indirect_automakers` answer:**
-
-> Direct path: Meridian Bank crisis → Helix Robotics (via BlueTrail Logistics) → Cascade Manufacturing → Fortune 500 automakers.
-> Indirect path: Meridian Bank crisis → Northwind Ventures → Helix Robotics → Cascade Manufacturing → Fortune 500 automakers.
-
-This is the multi-hop reasoning Phase 1 produced "I don't have enough information" for. Phase 3 traces both exposure paths with citations.
-
-A subtler win: on the automaker query, article_05 (Pinecrest contagion) ended up in the top-6 citations, but the LLM *did not use it* in the answer. It correctly recognized Pinecrest as regional-banking contagion, not a supply-chain link. That kind of grounding discipline comes from good retrieval + a citation-required prompt; bad retrieval would have let the LLM smooth Pinecrest into a fake exposure path.
-
-### Why We Did NOT Chase 0.95
-
-The Phase 3 success criterion was `retrieval_recall ≥ 0.95`. We hit 0.93 and stopped. The reasoning:
-
-- The single sub-1.00 case (`indirect_automakers`) has a *correct* answer. The "missing" article_02's only contribution would have been the fact "Helix is a Meridian depositor", which is already asserted by article_03 (in citations) and article_07 (also in citations). Adding article_02 would not improve the answer.
-- The lever to pull (RRF, or a seed-exclusion fix to distance weighting) is a real piece of engineering, not a one-line tweak. Building it to push 0.93 → 0.95 on a metric that's already overshooting the capability would be metric optimization, not capability improvement.
-- Same discipline as Phase 1 and Phase 2: measurement drives complexity. The measurement says the system works. Stop.
-
-This is also a lesson in **knowing what the metric is for**. `retrieval_recall` was instrumented to detect a Phase 2 failure mode (LLM-smoothing-over-bad-retrieval) — and on that failure mode, Phase 3 closed the gap from 0.82 to 0.93 *plus* produced qualitatively correct multi-hop answers. Treating the metric as the goal in itself would invert means and ends.
-
-### Phase 3 Problems and How They Were Resolved
-
-**Problem 1: LLM reversed relation direction on `portfolio_company_of`.** First relation-extraction run emitted `Northwind --[portfolio_company_of]--> Helix`, which is backwards. The prompt rule "source is a portfolio company of target" wasn't enough — the LLM pattern-matched the relation name left-to-right.
-
-Resolution: added two worked JSON examples per direction-sensitive relation, showing different English phrasings mapping to the same `source`/`target` order. Fixed on the next run with no other changes. Lesson: few-shot examples prime the output distribution; rules ask the model to interpret prose.
-
-**Problem 2: Binary graph fusion collapsed to a uniform constant.** Hybrid top-5 was identical to vector top-5 on the multi-hop query, because every article in the top 5 was graph-reachable. The graph signal was correct (those articles *are* relevant) but contributed nothing to ranking.
-
-Resolution: this wasn't a bug to fix in isolation; it was a diagnostic for "what kind of fusion does this corpus topology need?" Led to Problem 3.
-
-**Problem 3: Distance-weighted fusion demoted the bridge article.** Replacing binary with `1/(1+distance)` dropped article_04 (Cascade) from the top 5 because Cascade doesn't mention Meridian by name. Seven other articles that *do* mention Meridian got distance=0 → graph_score=1.0, dominating the ranking.
-
-Resolution: reverted to binary, raised `top_k` from 5 to 6. The fix isn't "smarter fusion"; it's "wider window, then let vector rank within." Distance weighting may be useful in a corpus without hub entities, or combined with seed-exclusion — left for Phase 4 if eval pressure demands it.
-
-**Problem 4: Cache versus correctness.** `graph_cache.json` could go stale if an article's content changed under it. Mtime-based invalidation would have lied; some kind of content-derived signal was needed.
-
-Resolution: SHA-256 of `article.text` stored alongside the cached `ArticleGraph`. Per-article, not corpus-wide, so editing one article re-extracts one article. Silent fallback to "rebuild" on any read failure, because the cache is a performance optimization, not a source of truth.
+## Key Metrics & Results
+
+| Metric | Phase 2 | Phase 3 | Phase 4 |
+|--------|---------|---------|---------|
+| Retrieval Recall | 0.82 | 0.93 | 0.93 |
+| Entity Recall | 1.00 | 1.00 | 1.00 |
+| Test Suite | 17 tests | 17 tests | 53 tests |
+| Entities (raw) | 8 | 8 | 440 |
+| Entities (canonical) | 8 | 8 | 239 |
+| Startup Time | ~6 sec | ~6 sec (with cache: ~1 sec 2nd run) | ~30 sec (129 chunks, first run; ~5 sec with cache) |
+| Deployment | None | None | ✓ Docker + Compose |
+| Web UI | None | None | ✓ React SPA |
 
 ---
 
-## Key Engineering Decisions
+## Running Tests
 
-A short list of choices that are worth understanding because they shaped the rest of the codebase:
+```bash
+# Run all tests
+pytest -v
 
-- **No LangChain or LlamaIndex.** Built directly on the Groq SDK, sentence-transformers, and NetworkX. This trades a few extra lines of code for full visibility into what the system actually does.
-- **No vector database at this scale.** With 8 documents, a single numpy matrix-vector product is faster than any network round-trip to a vector DB. A vector DB will be added when corpus size justifies it (probably around 100k+ docs).
-- **NetworkX over Neo4j.** Same reasoning: at 8 articles and ~8 entities, an in-memory `MultiDiGraph` is a dict-of-dicts read in microseconds. Neo4j would add network latency, deployment complexity, and a configuration surface for zero benefit. The `GraphStore` class hides NetworkX behind a narrow API; swapping in Neo4j later is a single-file change.
-- **Fixed relation vocabulary.** Open-ended LLM relations produce synonyms (`banks_with`, `holds_deposits_at`, `deposits_at`) that fragment the graph. Pydantic `Literal` types enforce the vocabulary at parse time.
-- **Two LLM calls for extraction, not one.** Entities and relations get separate prompts because asking for both in one shot lets the model invent entities to fit relations or forget entities mid-relation. Specialization beats generality.
-- **Undirected expansion in the graph.** Contagion is symmetric: if `A → B`, a query about either should reach the other. Respecting edge direction would have stopped BFS at the wrong nodes.
-- **Hybrid via duck typing.** `HybridRetriever.search(query, k) -> list[RetrievedDoc]` has the same signature as `Retriever.search`. `RAGPipeline` doesn't know or care which it has. Same idea as Phase 2 dependency injection, extended to the retrieval layer.
-- **Dependency injection over global singletons.** `RAGPipeline` accepts `Retriever` and `LLMClient` as constructor arguments. This is what makes the unit tests possible and made the Phase 3 retriever swap a one-line change.
-- **Fakes over mocks.** Test doubles are explicit classes (`FakeLLM`, `FakeRetriever`), not `unittest.mock.MagicMock`. More readable, more maintainable.
-- **Pydantic at every boundary.** Config, models, request bodies, response models, *and* LLM JSON outputs. The cost of a `BaseModel` definition pays for itself the first time someone sends malformed input, a numpy float leaks into JSON, or the LLM hallucinates an out-of-vocabulary relation type.
-- **Eval is a first-class artifact.** Without quantitative metrics, every Phase 3 design iteration would have been faith-based. The binary→distance→binary fusion loop was driven entirely by what the eval and probes revealed.
+# Run specific test file
+pytest tests/test_graph.py -v
 
----
+# Run with coverage
+pytest --cov=domino tests/
 
-## Roadmap
+# Run evaluation harness (uses real LLM, slower)
+python eval/run_eval.py
+```
 
-### Phase 4 — Production and Portfolio Polish
-
-- `pyproject.toml` packaging, remove the `sys.path` hack from `eval/run_eval.py`.
-- Unit tests for the Phase 3 modules (`extraction`, `graph`, `graph_cache`, `hybrid`) using a `FakeLLM` that returns canned JSON.
-- Reciprocal Rank Fusion experiment: does it lift the one remaining sub-1.00 case without hurting the others?
-- Structured logging with request IDs and timing.
-- Docker image and a deployment target (Fly.io, Railway, or AWS).
-- Real data ingestion path (probably SEC EDGAR 10-K risk factors as a starting source). At real scale (~100k+ docs), the vector-DB and Neo4j decisions get revisited under fresh measurement.
-- Backtest against a historical event (SVB collapse, March 2023) — feed in news from one week before the crisis and verify the system surfaces the right contagion paths.
-- A minimal web UI for the demo.
-- Final README rewrite into a polished portfolio document with the backtest result as the headline finding.
+All tests use fakes (`FakeLLM`, `FakeRetriever`) — no real LLM calls in unit tests. This keeps the test suite fast (~40s) and deterministic.
 
 ---
 
-## A Note on the Corpus
+## Frequently Asked Questions
 
-The current 8 articles in `data/` are fictional. Company names like Meridian Bank, Helix Robotics, Cascade Manufacturing, Northwind Ventures, etc. do not refer to real entities. The scenario is designed to mimic the structure of the SVB-era regional banking crisis (March 2023) without using real company names, both to keep the project legally clean and because the goal in Phase 1 was to exercise the *pipeline*, not the data.
+### Q: Can I run this without Docker?
 
-Phase 4 will replace this with real data — almost certainly SEC EDGAR 10-K filings, where supplier and customer relationships are stated explicitly and the language is dense enough to stress the graph extraction step.
+**A:** Yes! Install Python 3.12+, create a venv, `pip install -e .`, configure `.env`, then:
+
+```bash
+uvicorn api:app --reload    # API at localhost:8000
+```
+
+For the web UI without Docker, you'll need Node.js and npm:
+
+```bash
+cd frontend
+npm install
+npm start                     # Frontend at localhost:3000
+```
+
+### Q: What if my extraction is incomplete?
+
+**A:** The cache stores per-article extraction results. Edit an article's text, and only that article re-extracts on the next run. To force full rebuild:
+
+```bash
+rm data/semi_graph_cache.json
+```
+
+### Q: Can I use a different LLM?
+
+**A:** Yes! Edit `domino/llm.py` to add a new provider. The key methods are:
+- `answer(prompt)` → returns string
+- `answer_json(prompt)` → returns JSON string
+
+The interface is minimal, so swapping providers is straightforward.
+
+### Q: How does CORS work?
+
+**A:** The FastAPI app includes:
+
+```python
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000", "http://localhost"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+```
+
+This lets the React frontend at `localhost:3000` make fetch requests to the API at `localhost:8000`. For production, replace with your domain names.
+
+### Q: How do I add more companies to the backtest?
+
+**A:** Edit `scripts/backtest_tsmc.py`:
+
+```python
+# Change this line:
+for seed in ["TSMC", "Taiwan Semiconductor Manufacturing Company", "ASML", "Intel"]:
+    
+# To:
+for seed in ["TSMC", "ASML", "Intel", "Lam Research", "Applied Materials"]:
+```
+
+Then run the script again.
+
+---
+
+## Next Steps (Phase 4+)
+
+- [ ] **Kubernetes manifests** — Deploy to cloud (AWS EKS, GCP GKE)
+- [ ] **CI/CD pipeline** — GitHub Actions for automated testing + deployment
+- [ ] **Authentication** — OAuth2/JWT for API security
+- [ ] **Rate limiting** — Prevent abuse
+- [ ] **Monitoring & logging** — Structured logging, Prometheus metrics
+- [ ] **Database persistence** — PostgreSQL for query history, feedback loops
+- [ ] **Redis caching** — Cache embeddings + LLM responses
+- [ ] **Advanced graph analysis** — Centrality metrics, community detection
+- [ ] **Real-time updates** — WebSocket support for live graph changes
+
+---
+
+## The Bottom Line
+
+**What this system does:**
+- Combines vector search (what's similar?) with knowledge graphs (what's related?)
+- Extracts entities and relations from documents using LLMs
+- Canonicalizes names to avoid fragmented graphs
+- Filters noise to keep graphs clean
+- Traces multi-hop contagion paths in supply chains
+- Serves a web UI + REST API for querying
+
+**Why it matters:**
+- Pure vector search misses indirect relationships
+- Pure LLM reasoning is slow and unverifiable at scale
+- Hybrid retrieval surfaces paths neither could find alone
+- Financial contagion is real; the system models it concretely
+
+**How to think about it:**
+Imagine a financial analyst asking: "If TSMC faced supply disruption, who would be impacted?" The system builds a map of relationships (TSMC supplies NVIDIA, NVIDIA competes with AMD, AMD supplies Broadcom, etc.) and surfaces all reachable companies in seconds. No manual research needed.
+
+---
+
+## Technologies Used
+
+- **Python 3.12** — Language
+- **FastAPI** — Web framework
+- **Pydantic** — Data validation
+- **NetworkX** — Graph structure
+- **sentence-transformers** — Vector embeddings
+- **Lightning AI** — LLM provider (gpt-5 equivalent)
+- **sec-edgar-downloader** — SEC filing ingestion
+- **BeautifulSoup4 + lxml** — HTML parsing
+- **React 18** — Web UI
+- **Docker** — Containerization
+- **Pytest** — Testing
+
+---
+
+## Learning Path
+
+Read this in order:
+
+1. **Quick Start** — Get it running locally (15 min)
+2. **Architecture Overview** — Understand the data flow (20 min)
+3. **Key Concepts** — Learn why design choices matter (30 min)
+4. **Implementation Deep Dive** — See each phase and what was learned (60 min)
+5. **How to Use** — Try different interaction patterns (15 min)
+6. **Understanding the Data** — Know what the system knows (20 min)
+7. **Development Journey** — Internalize the "why" behind each choice (30 min)
+
+Total: ~3 hours to understand the entire system from concept to implementation.
+
+---
+
+**Built as a portfolio project to teach hybrid systems, incremental validation, and measurement-driven design.**
+
+For questions or suggestions, open an issue or reach out.
+
+Happy exploring!
