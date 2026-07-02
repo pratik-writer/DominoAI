@@ -27,6 +27,7 @@ RelationType = Literal[
     "depositor_of",
     "supplier_of",
     "customer_of",
+    "competitor_of",
     "portfolio_company_of",
     "insures",
     "lends_to",
