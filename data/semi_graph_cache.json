@@ -1,0 +1,3422 @@
+{
+  "asml_2022_rf_00": {
+    "hash": "f7a035dd0d186dcd69460a5567356a5fab5e8830d60ddd06dd2c1a34365514e1",
+    "graph": {
+      "article_id": "asml_2022_rf_00",
+      "entities": [
+        {
+          "name": "ASML",
+          "type": "company"
+        },
+        {
+          "name": "Canon",
+          "type": "company"
+        },
+        {
+          "name": "Nikon",
+          "type": "company"
+        }
+      ],
+      "relations": [
+        {
+          "source": "ASML",
+          "relation": "competitor_of",
+          "target": "Canon"
+        },
+        {
+          "source": "ASML",
+          "relation": "competitor_of",
+          "target": "Nikon"
+        },
+        {
+          "source": "Canon",
+          "relation": "competitor_of",
+          "target": "ASML"
+        },
+        {
+          "source": "Nikon",
+          "relation": "competitor_of",
+          "target": "ASML"
+        }
+      ]
+    }
+  },
+  "asml_2022_rf_01": {
+    "hash": "270071908871e04dbf5e7f4b0551274e970b2aa8f2d0d7503d3009228f1c94f7",
+    "graph": {
+      "article_id": "asml_2022_rf_01",
+      "entities": [
+        {
+          "name": "Canon",
+          "type": "company"
+        },
+        {
+          "name": "Nikon",
+          "type": "company"
+        },
+        {
+          "name": "Applied Materials Inc.",
+          "type": "company"
+        },
+        {
+          "name": "KLA-Tencor Corporation",
+          "type": "company"
+        },
+        {
+          "name": "ASML",
+          "type": "company"
+        }
+      ],
+      "relations": [
+        {
+          "source": "ASML",
+          "relation": "competitor_of",
+          "target": "Canon"
+        },
+        {
+          "source": "ASML",
+          "relation": "competitor_of",
+          "target": "Nikon"
+        },
+        {
+          "source": "ASML",
+          "relation": "competitor_of",
+          "target": "Applied Materials Inc."
+        },
+        {
+          "source": "ASML",
+          "relation": "competitor_of",
+          "target": "KLA-Tencor Corporation"
+        }
+      ]
+    }
+  },
+  "asml_2022_rf_02": {
+    "hash": "4591af070b289d4c8092eab9766d56d33b21537d99b317567e6758ee97d300f1",
+    "graph": {
+      "article_id": "asml_2022_rf_02",
+      "entities": [
+        {
+          "name": "ASML",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "asml_2022_rf_03": {
+    "hash": "12c471a85f5a7bb6288cbf981585a6c8b6bdafdbb019de94c730e552ac3e09a5",
+    "graph": {
+      "article_id": "asml_2022_rf_03",
+      "entities": [
+        {
+          "name": "ASML",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "asml_2022_rf_04": {
+    "hash": "4acd005b23364be5991289df73c1902e7e9bad8869d4c1ae5629d8b991200397",
+    "graph": {
+      "article_id": "asml_2022_rf_04",
+      "entities": [
+        {
+          "name": "ASML",
+          "type": "company"
+        },
+        {
+          "name": "Carl Zeiss SMT GmbH",
+          "type": "company"
+        }
+      ],
+      "relations": [
+        {
+          "source": "ASML",
+          "relation": "customer_of",
+          "target": "Carl Zeiss SMT GmbH"
+        }
+      ]
+    }
+  },
+  "asml_2022_rf_05": {
+    "hash": "a8ec65c34982af9e4b91d66281a6fa6320a487cdecfa2a5979dbdd5a8ed8d0be",
+    "graph": {
+      "article_id": "asml_2022_rf_05",
+      "entities": [
+        {
+          "name": "Carl Zeiss SMT GmbH",
+          "type": "company"
+        },
+        {
+          "name": "ASML",
+          "type": "company"
+        }
+      ],
+      "relations": [
+        {
+          "source": "ASML",
+          "relation": "customer_of",
+          "target": "Carl Zeiss SMT GmbH"
+        },
+        {
+          "source": "Carl Zeiss SMT GmbH",
+          "relation": "supplier_of",
+          "target": "ASML"
+        }
+      ]
+    }
+  },
+  "asml_2022_rf_06": {
+    "hash": "7671bc95aecf6688097232f8fe12d463e226c01217c1b1be5cc3c5561f0ef6eb",
+    "graph": {
+      "article_id": "asml_2022_rf_06",
+      "entities": [
+        {
+          "name": "ASML",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "asml_2022_rf_07": {
+    "hash": "d80defcf3c6100fb262eff1f790ca93fd95361d13382bb7d1b6e8ccb7bdcc7cc",
+    "graph": {
+      "article_id": "asml_2022_rf_07",
+      "entities": [
+        {
+          "name": "ASML",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "asml_2022_rf_08": {
+    "hash": "1f15be2d5ac2ec06cf1f922db22b8889276149b403b737c55b6e928139b8c951",
+    "graph": {
+      "article_id": "asml_2022_rf_08",
+      "entities": [
+        {
+          "name": "ASML",
+          "type": "company"
+        },
+        {
+          "name": "OECD",
+          "type": "company"
+        }
+      ],
+      "relations": [
+        {
+          "source": "ASML",
+          "relation": "customer_of",
+          "target": "OECD"
+        }
+      ]
+    }
+  },
+  "asml_2022_rf_09": {
+    "hash": "f03ccd375476e9f3c1b7765b17095e7cb170c5204d4852e6544bf36b78e69c4e",
+    "graph": {
+      "article_id": "asml_2022_rf_09",
+      "entities": [
+        {
+          "name": "ASML",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "amat_2022_rf_00": {
+    "hash": "8613e9cae0c46d5f874af9fc1a20db3a2a9c4ffa089c4bd6669e8e994f4d7f0b",
+    "graph": {
+      "article_id": "amat_2022_rf_00",
+      "entities": [
+        {
+          "name": "Applied Materials, Inc.",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "amat_2022_rf_01": {
+    "hash": "c130602d00334b7952978316c3c3133a00c8e00fec4ba86495b94dfca410df88",
+    "graph": {
+      "article_id": "amat_2022_rf_01",
+      "entities": [
+        {
+          "name": "Applied Global Services",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "amat_2022_rf_02": {
+    "hash": "cf897cc70deb6c1c57a8996275c3557a8336a88d8ab92f121d8fc5aea680ab7a",
+    "graph": {
+      "article_id": "amat_2022_rf_02",
+      "entities": [
+        {
+          "name": "Applied Materials",
+          "type": "company"
+        },
+        {
+          "name": "Samsung Electronics Co., Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "Taiwan Semiconductor Manufacturing Company Limited",
+          "type": "company"
+        },
+        {
+          "name": "Intel Corporation",
+          "type": "company"
+        },
+        {
+          "name": "AKT Aristo",
+          "type": "company"
+        },
+        {
+          "name": "PiVot Systems",
+          "type": "company"
+        }
+      ],
+      "relations": [
+        {
+          "source": "Applied Materials",
+          "relation": "supplier_of",
+          "target": "Samsung Electronics Co., Ltd."
+        },
+        {
+          "source": "Applied Materials",
+          "relation": "supplier_of",
+          "target": "Taiwan Semiconductor Manufacturing Company Limited"
+        },
+        {
+          "source": "Applied Materials",
+          "relation": "supplier_of",
+          "target": "Intel Corporation"
+        },
+        {
+          "source": "Samsung Electronics Co., Ltd.",
+          "relation": "customer_of",
+          "target": "Applied Materials"
+        },
+        {
+          "source": "Taiwan Semiconductor Manufacturing Company Limited",
+          "relation": "customer_of",
+          "target": "Applied Materials"
+        },
+        {
+          "source": "Intel Corporation",
+          "relation": "customer_of",
+          "target": "Applied Materials"
+        }
+      ]
+    }
+  },
+  "amat_2022_rf_03": {
+    "hash": "c0576f3be88cac3ea2ae748117b3f97d1d6238bc216c35f43d7e76f31e7d91a2",
+    "graph": {
+      "article_id": "amat_2022_rf_03",
+      "entities": [
+        {
+          "name": "Applied",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "amat_2022_rf_04": {
+    "hash": "b7249bbeabca5c3b406afd25d02b81fd6fac97211354417af85297328e36b15a",
+    "graph": {
+      "article_id": "amat_2022_rf_04",
+      "entities": [
+        {
+          "name": "Applied",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "amat_2022_rf_05": {
+    "hash": "12fdbdfae8035ecaa01c3158cf47b55464926138554a92ee632dc2f60d1b9904",
+    "graph": {
+      "article_id": "amat_2022_rf_05",
+      "entities": [
+        {
+          "name": "Applied Materials",
+          "type": "company"
+        },
+        {
+          "name": "Varian Semiconductor Equipment Associates",
+          "type": "company"
+        },
+        {
+          "name": "KLA-Tencor Corporation",
+          "type": "company"
+        },
+        {
+          "name": "General Motors",
+          "type": "company"
+        },
+        {
+          "name": "AT&T Technologies",
+          "type": "company"
+        },
+        {
+          "name": "Xilinx, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Advanced Micro Devices, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Intel Corporation",
+          "type": "company"
+        },
+        {
+          "name": "KLA Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Applied Ventures, LLC",
+          "type": "vc"
+        },
+        {
+          "name": "Wilson Sonsini Goodrich & Rosati",
+          "type": "company"
+        },
+        {
+          "name": "Heller Ehrman White & McAuliffe",
+          "type": "company"
+        }
+      ],
+      "relations": [
+        {
+          "source": "Applied Materials",
+          "relation": "customer_of",
+          "target": "KLA-Tencor Corporation"
+        },
+        {
+          "source": "Applied Materials",
+          "relation": "supplier_of",
+          "target": "General Motors"
+        },
+        {
+          "source": "Applied Materials",
+          "relation": "supplier_of",
+          "target": "AT&T Technologies"
+        },
+        {
+          "source": "Varian Semiconductor Equipment Associates",
+          "relation": "portfolio_company_of",
+          "target": "Applied Materials"
+        },
+        {
+          "source": "Xilinx, Inc.",
+          "relation": "customer_of",
+          "target": "Advanced Micro Devices, Inc."
+        },
+        {
+          "source": "KLA Corporation",
+          "relation": "supplier_of",
+          "target": "Applied Materials"
+        },
+        {
+          "source": "Applied Ventures, LLC",
+          "relation": "lends_to",
+          "target": "Applied Materials"
+        },
+        {
+          "source": "Applied Materials",
+          "relation": "competitor_of",
+          "target": "KLA-Tencor Corporation"
+        },
+        {
+          "source": "Applied Materials",
+          "relation": "competitor_of",
+          "target": "Varian Semiconductor Equipment Associates"
+        },
+        {
+          "source": "Applied Materials",
+          "relation": "competitor_of",
+          "target": "KLA Corporation"
+        }
+      ]
+    }
+  },
+  "amat_2022_rf_06": {
+    "hash": "47a980e707542c93e096b3a286ad213436390348035e7490eee74a7e166a4e3b",
+    "graph": {
+      "article_id": "amat_2022_rf_06",
+      "entities": [
+        {
+          "name": "Applied Materials",
+          "type": "company"
+        },
+        {
+          "name": "KPMG LLP",
+          "type": "company"
+        },
+        {
+          "name": "Brocade Communications Systems, Inc.",
+          "type": "company"
+        }
+      ],
+      "relations": [
+        {
+          "source": "Applied Materials",
+          "relation": "customer_of",
+          "target": "Brocade Communications Systems, Inc."
+        },
+        {
+          "source": "Brocade Communications Systems, Inc.",
+          "relation": "supplier_of",
+          "target": "Applied Materials"
+        },
+        {
+          "source": "Applied Materials",
+          "relation": "customer_of",
+          "target": "KPMG LLP"
+        },
+        {
+          "source": "KPMG LLP",
+          "relation": "supplier_of",
+          "target": "Applied Materials"
+        }
+      ]
+    }
+  },
+  "lrcx_2022_rf_00": {
+    "hash": "0f527948424ef5008d4916968c35a4cb2234664d5f492d511ba3236581bfdfaf",
+    "graph": {
+      "article_id": "lrcx_2022_rf_00",
+      "entities": [
+        {
+          "name": "Lam Research Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Securities and Exchange Commission",
+          "type": "company"
+        }
+      ],
+      "relations": [
+        {
+          "source": "Lam Research Corporation",
+          "relation": "lends_to",
+          "target": "Securities and Exchange Commission"
+        }
+      ]
+    }
+  },
+  "lrcx_2022_rf_01": {
+    "hash": "8c36a4137b8e6320d285f68843eb45956f5ce10c207a9fcd9a22829c67094fa7",
+    "graph": {
+      "article_id": "lrcx_2022_rf_01",
+      "entities": [
+        {
+          "name": "Lam Research Corporation",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "lrcx_2022_rf_02": {
+    "hash": "3027a2eddd0427aa3e43009008f97709e429247f4de97e3b4d3f1f6ef0db407a",
+    "graph": {
+      "article_id": "lrcx_2022_rf_02",
+      "entities": [
+        {
+          "name": "Lam Research Corporation",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "lrcx_2022_rf_03": {
+    "hash": "16811a8a6b75f4822d4d5ca35326120aa47ad5e35682c9393f6be0c098ae7c5c",
+    "graph": {
+      "article_id": "lrcx_2022_rf_03",
+      "entities": [
+        {
+          "name": "Lam Research Corporation",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "lrcx_2022_rf_04": {
+    "hash": "0c8b8a92a4b1140df0797bd3355ab5bf9c1eb544895096c53c48293b38d0f563",
+    "graph": {
+      "article_id": "lrcx_2022_rf_04",
+      "entities": [
+        {
+          "name": "Lam Research Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Intel Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Kioxia Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Micron Technology, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Samsung Electronics Company, Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "Taiwan Semiconductor Manufacturing Company",
+          "type": "company"
+        },
+        {
+          "name": "SK hynix Inc",
+          "type": "company"
+        },
+        {
+          "name": "Yangtze Memory Technologies Co., Ltd.",
+          "type": "company"
+        }
+      ],
+      "relations": [
+        {
+          "source": "Intel Corporation",
+          "relation": "customer_of",
+          "target": "Lam Research Corporation"
+        },
+        {
+          "source": "Kioxia Corporation",
+          "relation": "customer_of",
+          "target": "Lam Research Corporation"
+        },
+        {
+          "source": "Micron Technology, Inc.",
+          "relation": "customer_of",
+          "target": "Lam Research Corporation"
+        },
+        {
+          "source": "Samsung Electronics Company, Ltd.",
+          "relation": "customer_of",
+          "target": "Lam Research Corporation"
+        },
+        {
+          "source": "Taiwan Semiconductor Manufacturing Company",
+          "relation": "customer_of",
+          "target": "Lam Research Corporation"
+        },
+        {
+          "source": "SK hynix Inc",
+          "relation": "customer_of",
+          "target": "Lam Research Corporation"
+        },
+        {
+          "source": "Yangtze Memory Technologies Co., Ltd.",
+          "relation": "customer_of",
+          "target": "Lam Research Corporation"
+        }
+      ]
+    }
+  },
+  "lrcx_2022_rf_05": {
+    "hash": "be9b5513affb13f285a15dd0dc7a36a14f187f3f710028f7941ad7113227bc70",
+    "graph": {
+      "article_id": "lrcx_2022_rf_05",
+      "entities": [
+        {
+          "name": "Lam Research Corporation",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "lrcx_2022_rf_06": {
+    "hash": "3661988d1529ae6810ab06a553bdb7be5ae1e6fd37dc2c473541c590b881b147",
+    "graph": {
+      "article_id": "lrcx_2022_rf_06",
+      "entities": [
+        {
+          "name": "Lam Research Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Applied Materials, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "ASM International",
+          "type": "company"
+        },
+        {
+          "name": "Wonik IPS",
+          "type": "company"
+        },
+        {
+          "name": "Hitachi, Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "Tokyo Electron, Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "Screen Holding Co., Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "Semes Co., Ltd.",
+          "type": "company"
+        }
+      ],
+      "relations": [
+        {
+          "source": "Lam Research Corporation",
+          "relation": "competitor_of",
+          "target": "Applied Materials, Inc."
+        },
+        {
+          "source": "Lam Research Corporation",
+          "relation": "competitor_of",
+          "target": "ASM International"
+        },
+        {
+          "source": "Lam Research Corporation",
+          "relation": "competitor_of",
+          "target": "Wonik IPS"
+        },
+        {
+          "source": "Lam Research Corporation",
+          "relation": "competitor_of",
+          "target": "Hitachi, Ltd."
+        },
+        {
+          "source": "Lam Research Corporation",
+          "relation": "competitor_of",
+          "target": "Tokyo Electron, Ltd."
+        },
+        {
+          "source": "Lam Research Corporation",
+          "relation": "competitor_of",
+          "target": "Screen Holding Co., Ltd."
+        },
+        {
+          "source": "Lam Research Corporation",
+          "relation": "competitor_of",
+          "target": "Semes Co., Ltd."
+        }
+      ]
+    }
+  },
+  "lrcx_2022_rf_07": {
+    "hash": "abe6b41eb52823d65da27f29446f573a71fb4f33a4fadf0134337a7407553d30",
+    "graph": {
+      "article_id": "lrcx_2022_rf_07",
+      "entities": [
+        {
+          "name": "Lam Research Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Novellus Systems, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "SEMI",
+          "type": "company"
+        },
+        {
+          "name": "Tektronix",
+          "type": "company"
+        }
+      ],
+      "relations": [
+        {
+          "source": "Lam Research Corporation",
+          "relation": "customer_of",
+          "target": "Novellus Systems, Inc."
+        },
+        {
+          "source": "Lam Research Corporation",
+          "relation": "competitor_of",
+          "target": "Novellus Systems, Inc."
+        },
+        {
+          "source": "Lam Research Corporation",
+          "relation": "supplier_of",
+          "target": "SEMI"
+        }
+      ]
+    }
+  },
+  "lrcx_2022_rf_08": {
+    "hash": "fc1f7befd6dec9a3639603463d8bd9ab7173aab988ea4e40a97aa4420b2a24ac",
+    "graph": {
+      "article_id": "lrcx_2022_rf_08",
+      "entities": [
+        {
+          "name": "Tektronix",
+          "type": "company"
+        },
+        {
+          "name": "Avago Technologies",
+          "type": "company"
+        },
+        {
+          "name": "Xilinx, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "24/7 Customer",
+          "type": "company"
+        },
+        {
+          "name": "Intel Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Lattice Semiconductor Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Lam Research Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Novellus",
+          "type": "company"
+        },
+        {
+          "name": "KLA-Tencor",
+          "type": "company"
+        },
+        {
+          "name": "Gasonics",
+          "type": "company"
+        },
+        {
+          "name": "Watkins-Johnson",
+          "type": "company"
+        },
+        {
+          "name": "CA Technologies",
+          "type": "company"
+        },
+        {
+          "name": "Broadcom Corp.",
+          "type": "company"
+        },
+        {
+          "name": "Aruba Networks",
+          "type": "company"
+        },
+        {
+          "name": "Hewlett Packard Enterprise",
+          "type": "company"
+        },
+        {
+          "name": "ShoreTel, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Genesis Microchip",
+          "type": "company"
+        },
+        {
+          "name": "Kleiner Perkins",
+          "type": "vc"
+        },
+        {
+          "name": "Felicis Ventures",
+          "type": "vc"
+        },
+        {
+          "name": "Wilson Sonsini Goodrich & Rosati",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "lrcx_2022_rf_09": {
+    "hash": "542e53e6177d08e567a0890fb627695984afc00c8ef26a79d76ef19b136f8586",
+    "graph": {
+      "article_id": "lrcx_2022_rf_09",
+      "entities": [
+        {
+          "name": "Lam Research Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Novellus",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "klac_2022_rf_00": {
+    "hash": "a8dda390e05749b7e9fd227ee2ef8ff9a8a1e14fd02498bb2c9a38b8a96ff517",
+    "graph": {
+      "article_id": "klac_2022_rf_00",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "klac_2022_rf_01": {
+    "hash": "7220d85d58e6212a157619b80dc425eb01b7dedadcb03290d278646ddccad39f",
+    "graph": {
+      "article_id": "klac_2022_rf_01",
+      "entities": [
+        {
+          "name": "KLA Corporation",
+          "type": "company"
+        },
+        {
+          "name": "KLA-Tencor Corporation",
+          "type": "company"
+        },
+        {
+          "name": "KLA Instruments Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Tencor Instruments",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "klac_2022_rf_02": {
+    "hash": "02a6693ef0d83c2225e8e0a1037af8e77e34dc9ea9c6b88ccf84a027e54501d2",
+    "graph": {
+      "article_id": "klac_2022_rf_02",
+      "entities": [
+        {
+          "name": "KLA",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "klac_2022_rf_03": {
+    "hash": "b87599293db5c2ae773570e46947f43ca8c70e65554d6a2af965d60f000cdc48",
+    "graph": {
+      "article_id": "klac_2022_rf_03",
+      "entities": [
+        {
+          "name": "Taiwan Semiconductor Manufacturing Company Limited",
+          "type": "company"
+        },
+        {
+          "name": "Samsung Electronics Co., Ltd.",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "klac_2022_rf_04": {
+    "hash": "57416b3e181d28b2f8386d1b9d2c90490782d1e4faf60e15fd9b53374a3909bb",
+    "graph": {
+      "article_id": "klac_2022_rf_04",
+      "entities": [
+        {
+          "name": "KLA",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "klac_2022_rf_05": {
+    "hash": "828d7fbd7896cebf76db19ba1bb0c5d873ff7e7099fd20b319f921f5662f07e6",
+    "graph": {
+      "article_id": "klac_2022_rf_05",
+      "entities": [
+        {
+          "name": "KLA",
+          "type": "company"
+        },
+        {
+          "name": "Orbotech",
+          "type": "company"
+        },
+        {
+          "name": "SPTS",
+          "type": "company"
+        },
+        {
+          "name": "Frontline",
+          "type": "company"
+        },
+        {
+          "name": "Filmetrics",
+          "type": "company"
+        },
+        {
+          "name": "ICOS",
+          "type": "company"
+        },
+        {
+          "name": "Zeta",
+          "type": "company"
+        },
+        {
+          "name": "Xactix",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "klac_2022_rf_06": {
+    "hash": "f2282b8312497fa15446bc9ebd788e7ecc71b929fab55e95ba0ccd44d63826eb",
+    "graph": {
+      "article_id": "klac_2022_rf_06",
+      "entities": [
+        {
+          "name": "Applied Materials, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "ASML Holding N.V.",
+          "type": "company"
+        },
+        {
+          "name": "Hitachi High-Technologies Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Onto Innovation, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Lasertec, Inc.",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "klac_2022_rf_07": {
+    "hash": "3c6bb4a88b7e2455855632ba04e8c541a758462d97db40b8d26811ad9c2abac7",
+    "graph": {
+      "article_id": "klac_2022_rf_07",
+      "entities": [
+        {
+          "name": "KLA",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "klac_2022_rf_08": {
+    "hash": "7c28be8d19f404512184f5436982678aef36d9628deac5029103e3ec4746bf95",
+    "graph": {
+      "article_id": "klac_2022_rf_08",
+      "entities": [
+        {
+          "name": "KLA",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "klac_2022_rf_09": {
+    "hash": "455f136d2b6ceb999c27ffb9b308da2b0714595a5705ebc8d1f6b67c6ebf596a",
+    "graph": {
+      "article_id": "klac_2022_rf_09",
+      "entities": [
+        {
+          "name": "KLA",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "klac_2022_rf_10": {
+    "hash": "b16527a3fd9fda60c5513df146671ba3cdc6aec3945546bd3d524dd882be14db",
+    "graph": {
+      "article_id": "klac_2022_rf_10",
+      "entities": [
+        {
+          "name": "KLA",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "klac_2022_rf_11": {
+    "hash": "a26c39175311ade16c1626e591879798ba1fbe912a7823646efb1da515418619",
+    "graph": {
+      "article_id": "klac_2022_rf_11",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "klac_2022_rf_12": {
+    "hash": "6fc8b4031f3d5e43cb5ae7c7e063ae3b70038e861a5f5c1cd11a3ee2b4b30dff",
+    "graph": {
+      "article_id": "klac_2022_rf_12",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "tsm_2022_rf_00": {
+    "hash": "67b47531c8e9d7fdee43eeeaaa8bbfaf7f0ab2c6c3397a0e6182ac575fa3b566",
+    "graph": {
+      "article_id": "tsm_2022_rf_00",
+      "entities": [
+        {
+          "name": "TSMC",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "tsm_2022_rf_01": {
+    "hash": "577e66ed9b10e240abc85422f2f87fdb19057555077075f5097c5917dee5a696",
+    "graph": {
+      "article_id": "tsm_2022_rf_01",
+      "entities": [
+        {
+          "name": "Vanguard International Semiconductor Corporation",
+          "type": "company"
+        },
+        {
+          "name": "WaferTech",
+          "type": "company"
+        },
+        {
+          "name": "Systems on Silicon Manufacturing Company Pte. Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "Koninklijke Philips NV",
+          "type": "company"
+        },
+        {
+          "name": "Global Unichip Corporation",
+          "type": "company"
+        },
+        {
+          "name": "TSMC China",
+          "type": "company"
+        },
+        {
+          "name": "VisEra Technologies Company, Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "OmniVision Technologies Inc.",
+          "type": "company"
+        },
+        {
+          "name": "TSMC Global Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "TSMC Holding Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "Xintec, Inc.",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "tsm_2022_rf_02": {
+    "hash": "2ebee14cd2ee840ac1b0c92f9db36c776d1b4358d508dbb69b6bd1f8c9819abd",
+    "graph": {
+      "article_id": "tsm_2022_rf_02",
+      "entities": [
+        {
+          "name": "VisEra Technologies",
+          "type": "company"
+        },
+        {
+          "name": "TSMC Global Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "TSMC Holding Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "Xintec, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "TSMC Nanjing",
+          "type": "company"
+        },
+        {
+          "name": "TSMC Arizona",
+          "type": "company"
+        },
+        {
+          "name": "Japan Advanced Semiconductor Manufacturing, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Sony Semiconductor Solution Corporation",
+          "type": "company"
+        },
+        {
+          "name": "DENSO Corporation",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "tsm_2022_rf_03": {
+    "hash": "136c860de21baf98358958e173caf2c15841f4f9a17b2c47066e9be936940517",
+    "graph": {
+      "article_id": "tsm_2022_rf_03",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "tsm_2022_rf_04": {
+    "hash": "0881ceab9534feae9ed419af63d518cc0c562ad33690404ad373c4b9ccd9963b",
+    "graph": {
+      "article_id": "tsm_2022_rf_04",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "tsm_2022_rf_05": {
+    "hash": "d6cd6c4370f2aecbc7b38e828a340d575e4b5c02953095385ea97639acfb78ec",
+    "graph": {
+      "article_id": "tsm_2022_rf_05",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "tsm_2022_rf_06": {
+    "hash": "82ceb106b5dbbb987f8f667f4824204e9732c994cca75039344fedd9e515e1ff",
+    "graph": {
+      "article_id": "tsm_2022_rf_06",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "tsm_2022_rf_07": {
+    "hash": "174119e618784057794fd81ee121afebee3db7fed0eda02828e8d03b39a2fe3c",
+    "graph": {
+      "article_id": "tsm_2022_rf_07",
+      "entities": [
+        {
+          "name": "TSMC",
+          "type": "company"
+        },
+        {
+          "name": "TSMC Arizona Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Citibank, N.A.",
+          "type": "bank"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "tsm_2022_rf_08": {
+    "hash": "b32023234f2b0d9bb11fc1e88555199f8bf6ac0b962d2961a0633a5c61525835",
+    "graph": {
+      "article_id": "tsm_2022_rf_08",
+      "entities": [
+        {
+          "name": "Citibank, N.A.",
+          "type": "bank"
+        },
+        {
+          "name": "TSMC",
+          "type": "company"
+        },
+        {
+          "name": "TSMC Arizona Corporation",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "tsm_2022_rf_09": {
+    "hash": "840d52ffde98f4064fac6539a1ed831902016598572d9571e5787409bfe241e0",
+    "graph": {
+      "article_id": "tsm_2022_rf_09",
+      "entities": [
+        {
+          "name": "TSMC",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "intc_2022_rf_00": {
+    "hash": "1726b5f83e09d5a399c3727960567171ec078465e2995eeda8d8ec6cb439414d",
+    "graph": {
+      "article_id": "intc_2022_rf_00",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "intc_2022_rf_01": {
+    "hash": "0c116b0a9234e094a528910cdfe6b103fa3a962c5873e042f04d3bff5027727c",
+    "graph": {
+      "article_id": "intc_2022_rf_01",
+      "entities": [
+        {
+          "name": "AMD",
+          "type": "company"
+        },
+        {
+          "name": "Qualcomm",
+          "type": "company"
+        },
+        {
+          "name": "NVIDIA",
+          "type": "company"
+        },
+        {
+          "name": "ARM",
+          "type": "company"
+        },
+        {
+          "name": "Apple",
+          "type": "company"
+        },
+        {
+          "name": "TSMC",
+          "type": "company"
+        },
+        {
+          "name": "Samsung Electronics Co., Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "Broadcom",
+          "type": "company"
+        },
+        {
+          "name": "VMware",
+          "type": "company"
+        },
+        {
+          "name": "Xilinx, Inc.",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "intc_2022_rf_02": {
+    "hash": "8ee11dd40b67a815a1d981717104805c76be4755c1dac2a69137b9174cd314b5",
+    "graph": {
+      "article_id": "intc_2022_rf_02",
+      "entities": [
+        {
+          "name": "TSMC",
+          "type": "company"
+        },
+        {
+          "name": "Samsung",
+          "type": "company"
+        },
+        {
+          "name": "SK hynix",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "intc_2022_rf_03": {
+    "hash": "7e77734512aeb6c2593cc670648cb5479a98b055f5ed7f5fffa75baa5542aded",
+    "graph": {
+      "article_id": "intc_2022_rf_03",
+      "entities": [
+        {
+          "name": "Intel",
+          "type": "company"
+        },
+        {
+          "name": "TSMC",
+          "type": "company"
+        }
+      ],
+      "relations": [
+        {
+          "source": "Intel",
+          "relation": "competitor_of",
+          "target": "TSMC"
+        }
+      ]
+    }
+  },
+  "intc_2022_rf_04": {
+    "hash": "78c0030e76c17a247ffcf579dff34f93ee85dd6925f62ec12c7b69d4abbd49f3",
+    "graph": {
+      "article_id": "intc_2022_rf_04",
+      "entities": [
+        {
+          "name": "ASML",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "intc_2022_rf_05": {
+    "hash": "d7e947031f1bcc5a1a5722bd7578b630494b45eb231fe639e3e8c26370505934",
+    "graph": {
+      "article_id": "intc_2022_rf_05",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "intc_2022_rf_06": {
+    "hash": "9c085445a028c9dd286dc87aba77c53036fbf1e43886fa0b38b1cdc9c12f8d8e",
+    "graph": {
+      "article_id": "intc_2022_rf_06",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "intc_2022_rf_07": {
+    "hash": "ae51984bd2abe9ecc44a13efddc09e82e84ef8ad0d6eed5c40fc7e19134035cf",
+    "graph": {
+      "article_id": "intc_2022_rf_07",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "intc_2022_rf_08": {
+    "hash": "3ac1bf216827ef7f1fc6e48cdd2a5bd93364d173fe8253a9891e1fba5ed4e4f1",
+    "graph": {
+      "article_id": "intc_2022_rf_08",
+      "entities": [
+        {
+          "name": "Mobileye",
+          "type": "company"
+        },
+        {
+          "name": "Intel",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "intc_2022_rf_09": {
+    "hash": "2270fe58b7088be07574fdebe9f78d68b82583bb9521ed95f441119dc7445cf5",
+    "graph": {
+      "article_id": "intc_2022_rf_09",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "intc_2022_rf_10": {
+    "hash": "33c16b00bed4622b18c3ea7ee7f3f2831f4f2d488e9acea26e9e6dc6083c580d",
+    "graph": {
+      "article_id": "intc_2022_rf_10",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "intc_2022_rf_11": {
+    "hash": "381f5f43be733fd0aa2e8a2caf38950397d1199a48a43ae12027ffdc935b81f3",
+    "graph": {
+      "article_id": "intc_2022_rf_11",
+      "entities": [
+        {
+          "name": "Habana Labs",
+          "type": "company"
+        },
+        {
+          "name": "SolarWinds Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Mobileye",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "intc_2022_rf_12": {
+    "hash": "3f135a6c657408e5cb52182b9211102df3e6046d39d158a60e79d4ee16c66a68",
+    "graph": {
+      "article_id": "intc_2022_rf_12",
+      "entities": [
+        {
+          "name": "VLSI",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "intc_2022_rf_13": {
+    "hash": "3d927bdc52e307d7e39434fcdce0f1e0c500b8ec7232e43d29ec8c5a285701ae",
+    "graph": {
+      "article_id": "intc_2022_rf_13",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "intc_2022_rf_14": {
+    "hash": "2c9e9e1935c6d2775187ca2cdbe00f9ab060fd88b871a2d61f4cc1ce2052af0f",
+    "graph": {
+      "article_id": "intc_2022_rf_14",
+      "entities": [
+        {
+          "name": "Brookfield",
+          "type": "vc"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "intc_2022_rf_15": {
+    "hash": "7e40626092ef50f0d99969bdf337aea025ef7c2e5cc97ae7d3defc7622b2aa04",
+    "graph": {
+      "article_id": "intc_2022_rf_15",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "intc_2022_rf_16": {
+    "hash": "371be6ee43eb23fa9c80693a75caebca081e4b43e575f6f2e2b4e289b26907d6",
+    "graph": {
+      "article_id": "intc_2022_rf_16",
+      "entities": [
+        {
+          "name": "Intel",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "mu_2022_rf_00": {
+    "hash": "8fb85dfbd7959ad974b6b15fdbb8837ee8870e710fd7355e9af65a2a084ae596",
+    "graph": {
+      "article_id": "mu_2022_rf_00",
+      "entities": [
+        {
+          "name": "Micron Technology, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Inotera Memories, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Micron Technology Utah, LLC",
+          "type": "company"
+        },
+        {
+          "name": "Qimonda AG",
+          "type": "company"
+        },
+        {
+          "name": "Texas Instruments Incorporated",
+          "type": "company"
+        },
+        {
+          "name": "Intel Corporation",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "mu_2022_rf_01": {
+    "hash": "1766291d8bcc4aff80032c9d795cda603e025a78f7752550e0b12857c4165b05",
+    "graph": {
+      "article_id": "mu_2022_rf_01",
+      "entities": [
+        {
+          "name": "Micron",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "mu_2022_rf_02": {
+    "hash": "0c67e6b4a1c0aafed6d638c4013d1d897ea4c4d356ea83df8db18a408bd89141",
+    "graph": {
+      "article_id": "mu_2022_rf_02",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "mu_2022_rf_03": {
+    "hash": "ce6910ddb9e7802a219db5d7fbc8e73c136ac322bae54e9314e3bfa71a9f7e15",
+    "graph": {
+      "article_id": "mu_2022_rf_03",
+      "entities": [
+        {
+          "name": "Kioxia Holdings Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Samsung Electronics Co., Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "SK hynix Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Western Digital Corporation",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "mu_2022_rf_04": {
+    "hash": "a10aa64c64c6195a0bac9167eb019afd611c5b1630d202ba5abf4f3a97ace8ab",
+    "graph": {
+      "article_id": "mu_2022_rf_04",
+      "entities": [
+        {
+          "name": "Micron",
+          "type": "company"
+        },
+        {
+          "name": "Kioxia Holdings Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Samsung Electronics Co., Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "SK hynix Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Western Digital Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Yangtze Memory Technologies Co., Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "ChangXin Memory Technologies, Inc.",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "mu_2022_rf_05": {
+    "hash": "9a00825483165b7da424dfeefc802b175d1e8b01a41baff00a08f218702378e4",
+    "graph": {
+      "article_id": "mu_2022_rf_05",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "mu_2022_rf_06": {
+    "hash": "7efc8d83e14f44e9fe00c49484ad08734a1ac344ce459f750fd3cab7ee6f7d03",
+    "graph": {
+      "article_id": "mu_2022_rf_06",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "mu_2022_rf_07": {
+    "hash": "4d281665e0863a560fcea43d79f7466f5b18d9a0ec573151fac255b83bfb1adc",
+    "graph": {
+      "article_id": "mu_2022_rf_07",
+      "entities": [
+        {
+          "name": "Micron",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "mu_2022_rf_08": {
+    "hash": "e0fec7c7c5cb53a25f4f0c140f9679c727c905351a03d0a223767a7f9da6e57e",
+    "graph": {
+      "article_id": "mu_2022_rf_08",
+      "entities": [
+        {
+          "name": "Micron",
+          "type": "company"
+        },
+        {
+          "name": "NetApp, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Western Digital Corporation",
+          "type": "company"
+        },
+        {
+          "name": "SanDisk Corporation",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "mu_2022_rf_09": {
+    "hash": "3eb01bfb634cc23eccd37d599a61b47716c413c1025b857cda241515eff6717b",
+    "graph": {
+      "article_id": "mu_2022_rf_09",
+      "entities": [
+        {
+          "name": "Western Digital Corporation",
+          "type": "company"
+        },
+        {
+          "name": "SanDisk Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Cavium, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "CDW Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Qorvo, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Delphi Automotive PLC",
+          "type": "company"
+        },
+        {
+          "name": "Praxair, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "MEMC Electronic Materials, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Albany International Corp.",
+          "type": "company"
+        },
+        {
+          "name": "Silicon Laboratories, Inc.",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "mu_2022_rf_10": {
+    "hash": "89b6deb059186219f61321969ebc847b9e2b3326b5065bf17b59d69600a45030",
+    "graph": {
+      "article_id": "mu_2022_rf_10",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "gfs_2022_rf_00": {
+    "hash": "7c09278057a04f30bfb59b606dfd4dd2506d45ef2b1361b182de1a1f0bc8aec4",
+    "graph": {
+      "article_id": "gfs_2022_rf_00",
+      "entities": [
+        {
+          "name": "GlobalFoundries Inc.",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "gfs_2022_rf_01": {
+    "hash": "70714bc151b55e33a8bed6fe0f66c846bc4e80bac4eeba004cc4d1cbf6995d08",
+    "graph": {
+      "article_id": "gfs_2022_rf_01",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "gfs_2022_rf_02": {
+    "hash": "6977751ab69d96721998b70681c44193d9e98465f1780045658c5f89b6b98b20",
+    "graph": {
+      "article_id": "gfs_2022_rf_02",
+      "entities": [
+        {
+          "name": "Huawei",
+          "type": "company"
+        },
+        {
+          "name": "Semiconductor Manufacturing International Corporation",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "nvda_2022_rf_00": {
+    "hash": "e5780aab4b903b96d34af041a86d4d13171dc6e6b4aa33dbf7dd6d9599334d5f",
+    "graph": {
+      "article_id": "nvda_2022_rf_00",
+      "entities": [
+        {
+          "name": "NVIDIA Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Twitter",
+          "type": "company"
+        },
+        {
+          "name": "Facebook",
+          "type": "company"
+        },
+        {
+          "name": "LinkedIn",
+          "type": "company"
+        },
+        {
+          "name": "Instagram",
+          "type": "company"
+        },
+        {
+          "name": "YouTube",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "nvda_2022_rf_01": {
+    "hash": "ca90ed76659b500f9e7e96c2ec927066c4fac094e4f61d847864b40328a20974",
+    "graph": {
+      "article_id": "nvda_2022_rf_01",
+      "entities": [
+        {
+          "name": "NVIDIA",
+          "type": "company"
+        },
+        {
+          "name": "SoftBank Group Corp.",
+          "type": "company"
+        },
+        {
+          "name": "Arm Limited",
+          "type": "company"
+        }
+      ],
+      "relations": [
+        {
+          "source": "Arm Limited",
+          "relation": "portfolio_company_of",
+          "target": "SoftBank Group Corp."
+        }
+      ]
+    }
+  },
+  "nvda_2022_rf_02": {
+    "hash": "1bddb78a60d5be71da4e43f27c107ecd5132904f99a280e54f97912763db63ca",
+    "graph": {
+      "article_id": "nvda_2022_rf_02",
+      "entities": [
+        {
+          "name": "NVIDIA",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "nvda_2022_rf_03": {
+    "hash": "71519e566d9985abde7ad04cbbe699ec6dd968bb67eb87e73ef89c5c8433f243",
+    "graph": {
+      "article_id": "nvda_2022_rf_03",
+      "entities": [
+        {
+          "name": "NVIDIA",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "nvda_2022_rf_04": {
+    "hash": "26a462fb376df8f6b068688785a641087d73263a0887257cd3c422fabfcf55d8",
+    "graph": {
+      "article_id": "nvda_2022_rf_04",
+      "entities": [
+        {
+          "name": "NVIDIA",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "nvda_2022_rf_05": {
+    "hash": "365aec7ef321a9c845234c38b9e6a18d512888a2e997abb0cbebafc63067f856",
+    "graph": {
+      "article_id": "nvda_2022_rf_05",
+      "entities": [
+        {
+          "name": "NVIDIA",
+          "type": "company"
+        },
+        {
+          "name": "Taiwan Semiconductor Manufacturing Company Limited",
+          "type": "company"
+        },
+        {
+          "name": "Samsung Electronics Co. Ltd",
+          "type": "company"
+        },
+        {
+          "name": "Amkor Technology",
+          "type": "company"
+        },
+        {
+          "name": "BYD Auto Co. Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "Hon Hai Precision Industry Co.",
+          "type": "company"
+        },
+        {
+          "name": "King Yuan Electronics Co., Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "Omni Logistics, LLC",
+          "type": "company"
+        },
+        {
+          "name": "Siliconware Precision Industries Company Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "Wistron Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Flex Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "Jabil Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Universal Scientific Industrial Co., Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "Fabrinet",
+          "type": "company"
+        },
+        {
+          "name": "Ibiden Co. Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "Kinsus Interconnect Technology Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Unimicron Technology Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Micron Technology",
+          "type": "company"
+        },
+        {
+          "name": "Samsung Semiconductor, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "SK Hynix",
+          "type": "company"
+        },
+        {
+          "name": "Advantest America Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Chroma ATE Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Advanced Micro Devices, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Intel Corporation",
+          "type": "company"
+        }
+      ],
+      "relations": [
+        {
+          "source": "Taiwan Semiconductor Manufacturing Company Limited",
+          "relation": "supplier_of",
+          "target": "NVIDIA"
+        },
+        {
+          "source": "Samsung Electronics Co. Ltd",
+          "relation": "supplier_of",
+          "target": "NVIDIA"
+        },
+        {
+          "source": "Amkor Technology",
+          "relation": "supplier_of",
+          "target": "NVIDIA"
+        },
+        {
+          "source": "BYD Auto Co. Ltd.",
+          "relation": "supplier_of",
+          "target": "NVIDIA"
+        },
+        {
+          "source": "Hon Hai Precision Industry Co.",
+          "relation": "supplier_of",
+          "target": "NVIDIA"
+        },
+        {
+          "source": "King Yuan Electronics Co., Ltd.",
+          "relation": "supplier_of",
+          "target": "NVIDIA"
+        },
+        {
+          "source": "Omni Logistics, LLC",
+          "relation": "supplier_of",
+          "target": "NVIDIA"
+        },
+        {
+          "source": "Siliconware Precision Industries Company Ltd.",
+          "relation": "supplier_of",
+          "target": "NVIDIA"
+        },
+        {
+          "source": "Wistron Corporation",
+          "relation": "supplier_of",
+          "target": "NVIDIA"
+        },
+        {
+          "source": "Flex Ltd.",
+          "relation": "supplier_of",
+          "target": "NVIDIA"
+        },
+        {
+          "source": "Jabil Inc.",
+          "relation": "supplier_of",
+          "target": "NVIDIA"
+        },
+        {
+          "source": "Universal Scientific Industrial Co., Ltd.",
+          "relation": "supplier_of",
+          "target": "NVIDIA"
+        },
+        {
+          "source": "Fabrinet",
+          "relation": "supplier_of",
+          "target": "NVIDIA"
+        },
+        {
+          "source": "Ibiden Co. Ltd.",
+          "relation": "supplier_of",
+          "target": "NVIDIA"
+        },
+        {
+          "source": "Kinsus Interconnect Technology Corporation",
+          "relation": "supplier_of",
+          "target": "NVIDIA"
+        },
+        {
+          "source": "Unimicron Technology Corporation",
+          "relation": "supplier_of",
+          "target": "NVIDIA"
+        },
+        {
+          "source": "Micron Technology",
+          "relation": "supplier_of",
+          "target": "NVIDIA"
+        },
+        {
+          "source": "Samsung Semiconductor, Inc.",
+          "relation": "supplier_of",
+          "target": "NVIDIA"
+        },
+        {
+          "source": "SK Hynix",
+          "relation": "supplier_of",
+          "target": "NVIDIA"
+        },
+        {
+          "source": "Advantest America Inc.",
+          "relation": "supplier_of",
+          "target": "NVIDIA"
+        },
+        {
+          "source": "Chroma ATE Inc.",
+          "relation": "supplier_of",
+          "target": "NVIDIA"
+        },
+        {
+          "source": "NVIDIA",
+          "relation": "competitor_of",
+          "target": "Advanced Micro Devices, Inc."
+        },
+        {
+          "source": "NVIDIA",
+          "relation": "competitor_of",
+          "target": "Intel Corporation"
+        }
+      ]
+    }
+  },
+  "nvda_2022_rf_06": {
+    "hash": "fda9ccbe1a88f51cd7a2f53c3ca20b96fcdd437ad6099008c0a5857711b363f1",
+    "graph": {
+      "article_id": "nvda_2022_rf_06",
+      "entities": [
+        {
+          "name": "Advanced Micro Devices, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Intel Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Alibaba Group",
+          "type": "company"
+        },
+        {
+          "name": "Alphabet Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Amazon, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Baidu, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Ambarella, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Broadcom Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Qualcomm Incorporated",
+          "type": "company"
+        },
+        {
+          "name": "Renesas Electronics Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Samsung",
+          "type": "company"
+        },
+        {
+          "name": "Tesla, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Applied Optoelectronics, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Arista Networks",
+          "type": "company"
+        },
+        {
+          "name": "Cisco Systems, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Hewlett Packard Enterprise Company",
+          "type": "company"
+        },
+        {
+          "name": "Juniper Networks, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Lumentum Holdings",
+          "type": "company"
+        },
+        {
+          "name": "Marvell Technology Group",
+          "type": "company"
+        },
+        {
+          "name": "NVIDIA",
+          "type": "company"
+        },
+        {
+          "name": "Arm",
+          "type": "company"
+        }
+      ],
+      "relations": [
+        {
+          "source": "NVIDIA",
+          "relation": "competitor_of",
+          "target": "Advanced Micro Devices, Inc."
+        },
+        {
+          "source": "NVIDIA",
+          "relation": "competitor_of",
+          "target": "Intel Corporation"
+        },
+        {
+          "source": "NVIDIA",
+          "relation": "competitor_of",
+          "target": "Alibaba Group"
+        },
+        {
+          "source": "NVIDIA",
+          "relation": "competitor_of",
+          "target": "Alphabet Inc."
+        },
+        {
+          "source": "NVIDIA",
+          "relation": "competitor_of",
+          "target": "Amazon, Inc."
+        },
+        {
+          "source": "NVIDIA",
+          "relation": "competitor_of",
+          "target": "Baidu, Inc."
+        },
+        {
+          "source": "NVIDIA",
+          "relation": "competitor_of",
+          "target": "Ambarella, Inc."
+        },
+        {
+          "source": "NVIDIA",
+          "relation": "competitor_of",
+          "target": "Broadcom Inc."
+        },
+        {
+          "source": "NVIDIA",
+          "relation": "competitor_of",
+          "target": "Qualcomm Incorporated"
+        },
+        {
+          "source": "NVIDIA",
+          "relation": "competitor_of",
+          "target": "Renesas Electronics Corporation"
+        },
+        {
+          "source": "NVIDIA",
+          "relation": "competitor_of",
+          "target": "Samsung"
+        },
+        {
+          "source": "NVIDIA",
+          "relation": "competitor_of",
+          "target": "Tesla, Inc."
+        },
+        {
+          "source": "NVIDIA",
+          "relation": "competitor_of",
+          "target": "Applied Optoelectronics, Inc."
+        },
+        {
+          "source": "NVIDIA",
+          "relation": "competitor_of",
+          "target": "Arista Networks"
+        },
+        {
+          "source": "NVIDIA",
+          "relation": "competitor_of",
+          "target": "Cisco Systems, Inc."
+        },
+        {
+          "source": "NVIDIA",
+          "relation": "competitor_of",
+          "target": "Hewlett Packard Enterprise Company"
+        },
+        {
+          "source": "NVIDIA",
+          "relation": "competitor_of",
+          "target": "Juniper Networks, Inc."
+        },
+        {
+          "source": "NVIDIA",
+          "relation": "competitor_of",
+          "target": "Lumentum Holdings"
+        },
+        {
+          "source": "NVIDIA",
+          "relation": "competitor_of",
+          "target": "Marvell Technology Group"
+        }
+      ]
+    }
+  },
+  "nvda_2022_rf_07": {
+    "hash": "8f95c73d8c33cc842581b88e01202bab78378730b778462ea9e0399404dc1010",
+    "graph": {
+      "article_id": "nvda_2022_rf_07",
+      "entities": [
+        {
+          "name": "NVIDIA",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "nvda_2022_rf_08": {
+    "hash": "525d9511aa4bb9fd5ae5e1ed63ea69cf8dc67d8f36b2a146aa676c17463068aa",
+    "graph": {
+      "article_id": "nvda_2022_rf_08",
+      "entities": [
+        {
+          "name": "NVIDIA",
+          "type": "company"
+        },
+        {
+          "name": "LSI Logic Corporation",
+          "type": "company"
+        },
+        {
+          "name": "AMD",
+          "type": "company"
+        },
+        {
+          "name": "Cisco Systems, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Microsoft Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Texas Instruments Incorporated",
+          "type": "company"
+        },
+        {
+          "name": "Sun Microsystems, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Hewlett-Packard Company",
+          "type": "company"
+        },
+        {
+          "name": "Booz Allen Hamilton Inc.",
+          "type": "company"
+        },
+        {
+          "name": "JDS Uniphase Corp.",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "nvda_2022_rf_09": {
+    "hash": "1d9554b9eae1c3782716959584fdb1c1a89351d2ed6098091dbe37fc1a2116a3",
+    "graph": {
+      "article_id": "nvda_2022_rf_09",
+      "entities": [
+        {
+          "name": "NVIDIA",
+          "type": "company"
+        },
+        {
+          "name": "JDS Uniphase Corp.",
+          "type": "company"
+        },
+        {
+          "name": "Coherent, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Quantum Corp.",
+          "type": "company"
+        },
+        {
+          "name": "Hewlett-Packard Corp.",
+          "type": "company"
+        },
+        {
+          "name": "Cooley LLP",
+          "type": "company"
+        },
+        {
+          "name": "Lockheed Missiles and Space Company",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "nvda_2022_rf_10": {
+    "hash": "555ec5c545d7b0eb1fb17e5313679325753865adfce6476e4ac3b76ce76696b0",
+    "graph": {
+      "article_id": "nvda_2022_rf_10",
+      "entities": [
+        {
+          "name": "NVIDIA",
+          "type": "company"
+        },
+        {
+          "name": "Microsoft",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "amd_2022_rf_00": {
+    "hash": "642ebff10a3c41e4dca1c020269500061342eae042c59dee70c36d4034287510",
+    "graph": {
+      "article_id": "amd_2022_rf_00",
+      "entities": [
+        {
+          "name": "Advanced Micro Devices, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Microsoft Corporation",
+          "type": "company"
+        },
+        {
+          "name": "PCI-SIG Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Sony Interactive Entertainment, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Arm",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "amd_2022_rf_01": {
+    "hash": "304ea6d4b0dc3ae27551e1225a2e836db3c11a1a3a4c438ffadec77761560927",
+    "graph": {
+      "article_id": "amd_2022_rf_01",
+      "entities": [
+        {
+          "name": "Advanced Micro Devices, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Microsoft Corporation",
+          "type": "company"
+        },
+        {
+          "name": "PCI-SIG Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Sony Interactive Entertainment, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "ARM Limited",
+          "type": "company"
+        },
+        {
+          "name": "Khronos Group Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Valve Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Xilinx, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Pensando Systems, Inc.",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "amd_2022_rf_02": {
+    "hash": "be8848fdb6c469fc6599f4207ee2773a52f9648e07242b3aea0af735c8dadb83",
+    "graph": {
+      "article_id": "amd_2022_rf_02",
+      "entities": [
+        {
+          "name": "AMD",
+          "type": "company"
+        },
+        {
+          "name": "Aruba",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "amd_2022_rf_03": {
+    "hash": "4af926fcb9de890963fc69b872a1158702b530492ee8ddd7cfad9695073bb75e",
+    "graph": {
+      "article_id": "amd_2022_rf_03",
+      "entities": [
+        {
+          "name": "AMD",
+          "type": "company"
+        },
+        {
+          "name": "Sony",
+          "type": "company"
+        },
+        {
+          "name": "Microsoft",
+          "type": "company"
+        },
+        {
+          "name": "Valve",
+          "type": "company"
+        }
+      ],
+      "relations": [
+        {
+          "source": "AMD",
+          "relation": "supplier_of",
+          "target": "Sony"
+        },
+        {
+          "source": "AMD",
+          "relation": "supplier_of",
+          "target": "Microsoft"
+        },
+        {
+          "source": "AMD",
+          "relation": "supplier_of",
+          "target": "Valve"
+        }
+      ]
+    }
+  },
+  "amd_2022_rf_04": {
+    "hash": "4b06aad82fdc01c34c0e794aa298faf877ef8ca56cd867a5285a15b5f08148e5",
+    "graph": {
+      "article_id": "amd_2022_rf_04",
+      "entities": [
+        {
+          "name": "AMD",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "amd_2022_rf_05": {
+    "hash": "2f46ac3cee8296801e9578fc2b779239a92e9de59a6bca09ce6e034f72cef0b4",
+    "graph": {
+      "article_id": "amd_2022_rf_05",
+      "entities": [
+        {
+          "name": "AMD",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "amd_2022_rf_06": {
+    "hash": "b0499a02416ad5b06b429d5147c2a7ccc36aaf5acee3213a788cb410db329133",
+    "graph": {
+      "article_id": "amd_2022_rf_06",
+      "entities": [
+        {
+          "name": "Intel Corporation",
+          "type": "company"
+        },
+        {
+          "name": "NVIDIA Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Lattice Semiconductor Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Microsemi Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Microchip",
+          "type": "company"
+        },
+        {
+          "name": "Broadcom Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Marvell Technology Group, Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "Analog Devices",
+          "type": "company"
+        },
+        {
+          "name": "Texas Instruments Incorporated",
+          "type": "company"
+        },
+        {
+          "name": "NXP Semiconductors N.V.",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "amd_2022_rf_07": {
+    "hash": "54ce5c4c4a74f340e79e2c31938e1f22cf184de12894b78634bceebc9c483c83",
+    "graph": {
+      "article_id": "amd_2022_rf_07",
+      "entities": [
+        {
+          "name": "AMD",
+          "type": "company"
+        },
+        {
+          "name": "Taiwan Semiconductor Manufacturing Company Limited",
+          "type": "company"
+        },
+        {
+          "name": "GLOBALFOUNDRIES Inc.",
+          "type": "company"
+        },
+        {
+          "name": "United Microelectronics Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Samsung Electronics Co., Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "Tongfu Microelectronics Co., Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "Siliconware Precision Industries Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "King Yuan Electronics Company",
+          "type": "company"
+        }
+      ],
+      "relations": [
+        {
+          "source": "Taiwan Semiconductor Manufacturing Company Limited",
+          "relation": "supplier_of",
+          "target": "AMD"
+        },
+        {
+          "source": "GLOBALFOUNDRIES Inc.",
+          "relation": "supplier_of",
+          "target": "AMD"
+        },
+        {
+          "source": "United Microelectronics Corporation",
+          "relation": "supplier_of",
+          "target": "AMD"
+        },
+        {
+          "source": "Samsung Electronics Co., Ltd.",
+          "relation": "supplier_of",
+          "target": "AMD"
+        },
+        {
+          "source": "Siliconware Precision Industries Ltd.",
+          "relation": "supplier_of",
+          "target": "AMD"
+        },
+        {
+          "source": "King Yuan Electronics Company",
+          "relation": "supplier_of",
+          "target": "AMD"
+        }
+      ]
+    }
+  },
+  "amd_2022_rf_08": {
+    "hash": "71a41ae60f93ef1f91f3441172842043e93d325fa8092d07d349c53ff000415f",
+    "graph": {
+      "article_id": "amd_2022_rf_08",
+      "entities": [
+        {
+          "name": "Bloomberg",
+          "type": "company"
+        },
+        {
+          "name": "Fortune",
+          "type": "company"
+        },
+        {
+          "name": "Barron\u2019s",
+          "type": "company"
+        },
+        {
+          "name": "Forbes",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "amd_2022_rf_09": {
+    "hash": "90d72ed87eb74175d479d1a114f7ffb73e39dc241ac40b8daedb547a0167e460",
+    "graph": {
+      "article_id": "amd_2022_rf_09",
+      "entities": [
+        {
+          "name": "Intel Corporation",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "qcom_2022_rf_00": {
+    "hash": "5545ae14fc433e464e033145e8e0bcb80deda3981d183b5cccb64293bc50fa43",
+    "graph": {
+      "article_id": "qcom_2022_rf_00",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "qcom_2022_rf_01": {
+    "hash": "fa9aaa8f07886e2be2ce2cbbeaa5b8334f7ce4acbb4ac7242254ea288b47c51f",
+    "graph": {
+      "article_id": "qcom_2022_rf_01",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "qcom_2022_rf_02": {
+    "hash": "0a752907d58098eb01a57584613055c3b146fcf69571dc37792d874bbc215084",
+    "graph": {
+      "article_id": "qcom_2022_rf_02",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "qcom_2022_rf_03": {
+    "hash": "35821bd3567c4de144ea0636c34de65b371b85e8be2ed994ac1ebb5cf11d22c0",
+    "graph": {
+      "article_id": "qcom_2022_rf_03",
+      "entities": [
+        {
+          "name": "Apple",
+          "type": "company"
+        },
+        {
+          "name": "Broadcom",
+          "type": "company"
+        },
+        {
+          "name": "HiSilicon",
+          "type": "company"
+        },
+        {
+          "name": "MediaTek",
+          "type": "company"
+        },
+        {
+          "name": "Mobileye",
+          "type": "company"
+        },
+        {
+          "name": "Nvidia",
+          "type": "company"
+        },
+        {
+          "name": "NXP Semiconductors",
+          "type": "company"
+        },
+        {
+          "name": "Qorvo",
+          "type": "company"
+        },
+        {
+          "name": "Samsung",
+          "type": "company"
+        },
+        {
+          "name": "Skyworks",
+          "type": "company"
+        },
+        {
+          "name": "Texas Instruments",
+          "type": "company"
+        },
+        {
+          "name": "UNISOC",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "qcom_2022_rf_04": {
+    "hash": "2abe09d1457870389f96479b713d8f22be2c2f28d436d6dfd6a23c212db42b62",
+    "graph": {
+      "article_id": "qcom_2022_rf_04",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "qcom_2022_rf_05": {
+    "hash": "719435ee9da6be5de03fe6412d349f0f71cfe5f0f7751a5fbf4ff06a17236032",
+    "graph": {
+      "article_id": "qcom_2022_rf_05",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "qcom_2022_rf_06": {
+    "hash": "61ba128e7e858d79a01d26f44fc001a067b944005e971dc21cc39d20e4e8b8a0",
+    "graph": {
+      "article_id": "qcom_2022_rf_06",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "qcom_2022_rf_07": {
+    "hash": "2e7d1dfdd7b4e01f54d217fcdc0c060a6cb89f53634a82c110e3108b06cba596",
+    "graph": {
+      "article_id": "qcom_2022_rf_07",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "qcom_2022_rf_08": {
+    "hash": "ef72b8219dc89f03a984ffb37e619963c1be3d78a1ce15f9bae7d5f3281f58a8",
+    "graph": {
+      "article_id": "qcom_2022_rf_08",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "qcom_2022_rf_09": {
+    "hash": "2f04b17fab13bc9b0bfb6e3ad665232ec59c0ccef333a204531c586f2c2303c3",
+    "graph": {
+      "article_id": "qcom_2022_rf_09",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "qcom_2022_rf_10": {
+    "hash": "cccb5c81605ad808a44ebdaef216841e64b509a9f6f49c25d5722d864f01409e",
+    "graph": {
+      "article_id": "qcom_2022_rf_10",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "qcom_2022_rf_11": {
+    "hash": "f3759b38394f4f371818890f4cc4cb131ca958fffc90f88e92d4f9bf1b90499b",
+    "graph": {
+      "article_id": "qcom_2022_rf_11",
+      "entities": [
+        {
+          "name": "QUALCOMM Incorporated",
+          "type": "company"
+        },
+        {
+          "name": "Qualcomm Technologies, Inc.",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "qcom_2022_rf_12": {
+    "hash": "9e2df983e3a0934430f91587ba82bd7063e36dbd1409674eabaab24622921a0c",
+    "graph": {
+      "article_id": "qcom_2022_rf_12",
+      "entities": [
+        {
+          "name": "Veoneer",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "qcom_2022_rf_13": {
+    "hash": "9770576e88605974a8beb9b424c543d1b1c8ad0169f3b41582e08b00f2478293",
+    "graph": {
+      "article_id": "qcom_2022_rf_13",
+      "entities": [
+        {
+          "name": "Nokia",
+          "type": "company"
+        },
+        {
+          "name": "Samsung",
+          "type": "company"
+        },
+        {
+          "name": "Huawei",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "qcom_2022_rf_14": {
+    "hash": "d2d8d812bf324e179ef2865d1dcfc2ae144711a2f258f4161758ca4b2275147b",
+    "graph": {
+      "article_id": "qcom_2022_rf_14",
+      "entities": [
+        {
+          "name": "Samsung",
+          "type": "company"
+        },
+        {
+          "name": "Huawei",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "qcom_2022_rf_15": {
+    "hash": "0d1c25a8456133e338e165eca8d00daf4163274db4499a107186d1bfd8764b87",
+    "graph": {
+      "article_id": "qcom_2022_rf_15",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "qcom_2022_rf_16": {
+    "hash": "6430452273caf5d666a9faad79ad3a9a27f3016b0ed104abdb393d8d6c5e2b5c",
+    "graph": {
+      "article_id": "qcom_2022_rf_16",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "avgo_2022_rf_00": {
+    "hash": "eaf500e2bef0bf81ebb13bb79ce08e321bdcc91c7b3b9333498b8fdecbd94a7f",
+    "graph": {
+      "article_id": "avgo_2022_rf_00",
+      "entities": [
+        {
+          "name": "Broadcom Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Hewlett-Packard Company",
+          "type": "company"
+        },
+        {
+          "name": "AT&T",
+          "type": "company"
+        },
+        {
+          "name": "LSI Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Broadcom Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Brocade Communications Systems LLC",
+          "type": "company"
+        },
+        {
+          "name": "CA, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "VMware, Inc.",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "avgo_2022_rf_01": {
+    "hash": "6e4fe5dbbf40cd640fbdd3c6f001c58428d88f488d2b560dd86782d4053d6715",
+    "graph": {
+      "article_id": "avgo_2022_rf_01",
+      "entities": [
+        {
+          "name": "VMware, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Broadcom",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "avgo_2022_rf_02": {
+    "hash": "5d0ca1686537ec98531c7648322b34442d67dedbce9e04bdec50650529fffc2e",
+    "graph": {
+      "article_id": "avgo_2022_rf_02",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "avgo_2022_rf_03": {
+    "hash": "d9b1bf0cfc9e1dd6897bcd192939c03b3d39fc44a07a1d6c0e20bd3730879d85",
+    "graph": {
+      "article_id": "avgo_2022_rf_03",
+      "entities": [
+        {
+          "name": "Symantec",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "avgo_2022_rf_04": {
+    "hash": "3e49a73590a1c04131b42492fa66db4d970afe9307c95916e2c0a21fe672c59c",
+    "graph": {
+      "article_id": "avgo_2022_rf_04",
+      "entities": [
+        {
+          "name": "Symantec",
+          "type": "company"
+        },
+        {
+          "name": "Brocade",
+          "type": "company"
+        },
+        {
+          "name": "Arcot",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "avgo_2022_rf_05": {
+    "hash": "23183656651fc20f82f37bc871fe300f036888641ba784859148428cbd0afea2",
+    "graph": {
+      "article_id": "avgo_2022_rf_05",
+      "entities": [
+        {
+          "name": "Apple Inc.",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "avgo_2022_rf_06": {
+    "hash": "a7795e67cac8ab791eb451546a864d81412ad1a5442e77f9cdf0a91405de5c55",
+    "graph": {
+      "article_id": "avgo_2022_rf_06",
+      "entities": [
+        {
+          "name": "Taiwan Semiconductor Manufacturing Company Limited",
+          "type": "company"
+        },
+        {
+          "name": "Advanced Semiconductor Engineering, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Foxconn Technology Group",
+          "type": "company"
+        },
+        {
+          "name": "Amkor Technology, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Siliconware Precision Industries Co., Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "Advanced Micro Devices, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Amlogic Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Analog Devices, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Cisco Systems, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "GlobalFoundries Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Hamamatsu Photonics K.K.",
+          "type": "company"
+        },
+        {
+          "name": "Heidenhain Corporation",
+          "type": "company"
+        },
+        {
+          "name": "iC-Haus GmbH",
+          "type": "company"
+        },
+        {
+          "name": "Intel Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Lumentum Holdings Inc.",
+          "type": "company"
+        },
+        {
+          "name": "MACOM Technology Solutions Holdings, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Marvell Technology, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "MaxLinear, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "MediaTek Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Microchip Technology Incorporated",
+          "type": "company"
+        },
+        {
+          "name": "Mitsubishi Electric Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Murata Manufacturing Co., Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "NVIDIA Corporation",
+          "type": "company"
+        },
+        {
+          "name": "NXP Semiconductors N.V.",
+          "type": "company"
+        },
+        {
+          "name": "ON Semiconductor Corporation",
+          "type": "company"
+        },
+        {
+          "name": "OSRAM Licht AG",
+          "type": "company"
+        },
+        {
+          "name": "Qorvo, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Qualcomm Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Realtek Semiconductor Corp.",
+          "type": "company"
+        },
+        {
+          "name": "Renesas Electronics Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Skyworks Solutions, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "STMicroelectronics N.V.",
+          "type": "company"
+        },
+        {
+          "name": "Sumitomo Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Synaptics Incorporated",
+          "type": "company"
+        },
+        {
+          "name": "Texas Instruments, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "TDK-EPC Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Toshiba Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Wolfspeed, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "II-VI Incorporated",
+          "type": "company"
+        },
+        {
+          "name": "Atlassian Corporation, Plc",
+          "type": "company"
+        },
+        {
+          "name": "BeyondTrust Corporation",
+          "type": "company"
+        },
+        {
+          "name": "BMC Software Inc.",
+          "type": "company"
+        },
+        {
+          "name": "CrowdStrike Holdings, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "CyberArk Software, Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "Dino-Software Corporation",
+          "type": "company"
+        },
+        {
+          "name": "International Business Machines Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Microsoft Corporation",
+          "type": "company"
+        },
+        {
+          "name": "New Relic, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "OpenText Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Oracle Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Proofpoint, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Rocket Software, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "SailPoint Technologies Holdings, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Salesforce.com, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "ServiceNow, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "SolarWinds Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Splunk, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Zscaler, Inc.",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "avgo_2022_rf_07": {
+    "hash": "1fa0d297eb5cabe1403b3dc2f64ad154d6b2a6fe53fae24d4626f498255ccbf5",
+    "graph": {
+      "article_id": "avgo_2022_rf_07",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "avgo_2022_rf_08": {
+    "hash": "6ec149ea48978ebdc75e65c1f1c6ba3f0546b9d42ae4c2bedad43a21c85db005",
+    "graph": {
+      "article_id": "avgo_2022_rf_08",
+      "entities": [
+        {
+          "name": "Broadcom",
+          "type": "company"
+        },
+        {
+          "name": "Integrated Circuit Systems, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Integrated Device Technology, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Commodore International, Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "PepsiCo, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "General Motors Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Pacven Investment, Ltd.",
+          "type": "vc"
+        },
+        {
+          "name": "Hume Industries Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "LSI Corporation",
+          "type": "company"
+        },
+        {
+          "name": "PriceWaterhouseCoopers",
+          "type": "company"
+        },
+        {
+          "name": "SanDisk Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Western Digital Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Broadcom Corporation",
+          "type": "company"
+        },
+        {
+          "name": "Wilson Sonsini Goodrich & Rosati",
+          "type": "company"
+        },
+        {
+          "name": "Yuasa & Hara",
+          "type": "company"
+        },
+        {
+          "name": "Howrey & Simon",
+          "type": "company"
+        },
+        {
+          "name": "Nortel Networks Corporation",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "avgo_2022_rf_09": {
+    "hash": "0c7fd4c77fa0d739371a15bb0c4a368555e5f67387a06017d408730ee203da00",
+    "graph": {
+      "article_id": "avgo_2022_rf_09",
+      "entities": [
+        {
+          "name": "Nortel Networks Corporation",
+          "type": "company"
+        },
+        {
+          "name": "LSI",
+          "type": "company"
+        },
+        {
+          "name": "VMware",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  }
+}
