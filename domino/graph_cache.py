@@ -20,7 +20,7 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from domino.extraction import extract_article_graph
+from domino.extraction import extract_article_graph, _filter_noise_entities
 from domino.llm import LLMClient
 from domino.models import Article, ArticleGraph
 
@@ -60,6 +60,7 @@ def build_graph_cache(
         if cached and cached.get("hash") == article_hash:
             try:
                 graph = ArticleGraph.model_validate(cached["graph"])
+                graph.entities = _filter_noise_entities(graph.entities)
             except (KeyError, ValidationError):
                 graph = None
         else:
