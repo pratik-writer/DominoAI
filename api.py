@@ -23,10 +23,38 @@ class AskRequest(BaseModel):
     query: str = Field(..., min_length=1, max_length=1000)
 
 
-class NoOpRetriever:
-    """Dummy retriever that returns no results."""
+class GraphRetriever:
+    """Retriever that builds context from graph entities/relations when no raw text is available."""
+
+    def __init__(self, article_graphs: list[ArticleGraph]):
+        self._graphs = {g.article_id: g for g in article_graphs}
+        self._all_docs = self._build_docs()
+
+    def _build_docs(self) -> list[RetrievedDoc]:
+        docs = []
+        for g in self._graphs.values():
+            lines = []
+            for e in g.entities:
+                lines.append(f"{e.name} ({e.type})")
+            for r in g.relations:
+                lines.append(f"{r.source} --[{r.relation}]--> {r.target}")
+            if lines:
+                docs.append(RetrievedDoc(
+                    article_id=g.article_id,
+                    text="\n".join(lines),
+                    score=0.0,
+                ))
+        return docs
+
     def search(self, query: str, k: int) -> list[RetrievedDoc]:
-        return []
+        q_lower = query.lower()
+        scored = []
+        for doc in self._all_docs:
+            score = sum(1 for term in q_lower.split() if term in doc.text.lower())
+            if score > 0:
+                scored.append(RetrievedDoc(article_id=doc.article_id, text=doc.text, score=float(score)))
+        scored.sort(key=lambda d: d.score, reverse=True)
+        return scored[:k]
 
 
 @asynccontextmanager
@@ -34,24 +62,14 @@ async def lifespan(app: FastAPI):
     settings = get_settings()
     articles = []
 
-    # Only load raw files if explicitly opted in via DOMINO_LOAD_FILES=1
-    # Default is cache-only mode (raw files are 386MB+ and crash on low-RAM systems)
     if os.getenv("DOMINO_LOAD_FILES"):
         try:
             articles = load_articles(settings.raw_filings_dir)
         except Exception:
             pass
 
-    # Create retriever
-    if articles:
-        from domino.retrieval import Retriever
-        retriever = Retriever(articles, settings.embed_model)
-    else:
-        retriever = NoOpRetriever()
-
     llm = LLMClient.from_settings(settings)
 
-    # Build or load graphs
     if articles:
         article_graphs = build_graph_cache(articles, llm, settings.graph_cache_path)
     else:
@@ -61,6 +79,12 @@ async def lifespan(app: FastAPI):
             for entry in cache.values()
             if "graph" in entry
         ]
+
+    if articles:
+        from domino.retrieval import Retriever
+        retriever = Retriever(articles, settings.embed_model)
+    else:
+        retriever = GraphRetriever(article_graphs)
 
     graph = GraphStore(article_graphs)
     hybrid = HybridRetriever(retriever, graph, settings.hybrid_alpha, settings.hybrid_hops)
