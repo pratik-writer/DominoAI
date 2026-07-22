@@ -20,7 +20,8 @@ class Settings(BaseSettings):
     sec_user_agent: str = ""
 
     data_dir: Path = PROJECT_ROOT / "data"
-    raw_filings_dir: Path = PROJECT_ROOT / "data" / "raw_filings"
+    # raw_filings_dir: Path = PROJECT_ROOT / "data" / "raw_filings"
+    raw_filings_dir: Path = PROJECT_ROOT / "data" / "raw_filings" / "sec-edgar-filings"
     embed_model: str = "all-MiniLM-L6-v2"
     llm_model: str = "openai/gpt-5"
 
