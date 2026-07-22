@@ -30,7 +30,7 @@ class Settings(BaseSettings):
 
     hybrid_alpha: float = 0.5
     hybrid_hops: int = 2
-    graph_cache_path: Path = PROJECT_ROOT / "data" / "graph_cache.json"
+    graph_cache_path: Path = PROJECT_ROOT / "data" / "semi_graph_cache.json"
 
 
 def get_settings() -> Settings:
