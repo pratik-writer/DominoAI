@@ -34,16 +34,17 @@ async def lifespan(app: FastAPI):
     settings = get_settings()
     articles = []
 
-    # Skip loading raw files if DOMINO_NO_LOAD_FILES is set (for tests)
-    if not os.getenv("DOMINO_NO_LOAD_FILES"):
+    # Only load raw files if explicitly opted in via DOMINO_LOAD_FILES=1
+    # Default is cache-only mode (raw files are 386MB+ and crash on low-RAM systems)
+    if os.getenv("DOMINO_LOAD_FILES"):
         try:
             articles = load_articles(settings.raw_filings_dir)
         except Exception:
-            pass  # Fallback to cache-only mode
+            pass
 
     # Create retriever
     if articles:
-        from domino.retrieval import Retriever  # lazy import to avoid TensorFlow/2GB alloc
+        from domino.retrieval import Retriever
         retriever = Retriever(articles, settings.embed_model)
     else:
         retriever = NoOpRetriever()
