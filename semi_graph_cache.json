@@ -1,0 +1,399 @@
+{
+  "asml_2022_rf_00": {
+    "hash": "f7a035dd0d186dcd69460a5567356a5fab5e8830d60ddd06dd2c1a34365514e1",
+    "graph": {
+      "article_id": "asml_2022_rf_00",
+      "entities": [
+        {
+          "name": "ASML",
+          "type": "company"
+        },
+        {
+          "name": "Canon",
+          "type": "company"
+        },
+        {
+          "name": "Nikon",
+          "type": "company"
+        }
+      ],
+      "relations": [
+        {
+          "source": "ASML",
+          "relation": "competitor_of",
+          "target": "Canon"
+        },
+        {
+          "source": "ASML",
+          "relation": "competitor_of",
+          "target": "Nikon"
+        }
+      ]
+    }
+  },
+  "asml_2022_rf_01": {
+    "hash": "270071908871e04dbf5e7f4b0551274e970b2aa8f2d0d7503d3009228f1c94f7",
+    "graph": {
+      "article_id": "asml_2022_rf_01",
+      "entities": [
+        {
+          "name": "Canon",
+          "type": "company"
+        },
+        {
+          "name": "Nikon",
+          "type": "company"
+        },
+        {
+          "name": "Applied Materials Inc.",
+          "type": "company"
+        },
+        {
+          "name": "KLA-Tencor Corporation",
+          "type": "company"
+        },
+        {
+          "name": "ASML",
+          "type": "company"
+        }
+      ],
+      "relations": [
+        {
+          "source": "ASML",
+          "relation": "competitor_of",
+          "target": "Canon"
+        },
+        {
+          "source": "ASML",
+          "relation": "competitor_of",
+          "target": "Nikon"
+        },
+        {
+          "source": "ASML",
+          "relation": "competitor_of",
+          "target": "Applied Materials Inc."
+        },
+        {
+          "source": "ASML",
+          "relation": "competitor_of",
+          "target": "KLA-Tencor Corporation"
+        }
+      ]
+    }
+  },
+  "asml_2022_rf_02": {
+    "hash": "4591af070b289d4c8092eab9766d56d33b21537d99b317567e6758ee97d300f1",
+    "graph": {
+      "article_id": "asml_2022_rf_02",
+      "entities": [
+        {
+          "name": "ASML",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "asml_2022_rf_03": {
+    "hash": "12c471a85f5a7bb6288cbf981585a6c8b6bdafdbb019de94c730e552ac3e09a5",
+    "graph": {
+      "article_id": "asml_2022_rf_03",
+      "entities": [
+        {
+          "name": "ASML",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "asml_2022_rf_04": {
+    "hash": "4acd005b23364be5991289df73c1902e7e9bad8869d4c1ae5629d8b991200397",
+    "graph": {
+      "article_id": "asml_2022_rf_04",
+      "entities": [
+        {
+          "name": "ASML",
+          "type": "company"
+        },
+        {
+          "name": "Carl Zeiss SMT GmbH",
+          "type": "company"
+        }
+      ],
+      "relations": [
+        {
+          "source": "Carl Zeiss SMT GmbH",
+          "relation": "supplier_of",
+          "target": "ASML"
+        },
+        {
+          "source": "ASML",
+          "relation": "customer_of",
+          "target": "Carl Zeiss SMT GmbH"
+        }
+      ]
+    }
+  },
+  "asml_2022_rf_05": {
+    "hash": "a8ec65c34982af9e4b91d66281a6fa6320a487cdecfa2a5979dbdd5a8ed8d0be",
+    "graph": {
+      "article_id": "asml_2022_rf_05",
+      "entities": [
+        {
+          "name": "Carl Zeiss SMT GmbH",
+          "type": "company"
+        },
+        {
+          "name": "ASML",
+          "type": "company"
+        }
+      ],
+      "relations": [
+        {
+          "source": "Carl Zeiss SMT GmbH",
+          "relation": "supplier_of",
+          "target": "ASML"
+        },
+        {
+          "source": "ASML",
+          "relation": "customer_of",
+          "target": "Carl Zeiss SMT GmbH"
+        }
+      ]
+    }
+  },
+  "asml_2022_rf_06": {
+    "hash": "7671bc95aecf6688097232f8fe12d463e226c01217c1b1be5cc3c5561f0ef6eb",
+    "graph": {
+      "article_id": "asml_2022_rf_06",
+      "entities": [
+        {
+          "name": "ASML",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "asml_2022_rf_07": {
+    "hash": "d80defcf3c6100fb262eff1f790ca93fd95361d13382bb7d1b6e8ccb7bdcc7cc",
+    "graph": {
+      "article_id": "asml_2022_rf_07",
+      "entities": [
+        {
+          "name": "ASML",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "asml_2022_rf_08": {
+    "hash": "1f15be2d5ac2ec06cf1f922db22b8889276149b403b737c55b6e928139b8c951",
+    "graph": {
+      "article_id": "asml_2022_rf_08",
+      "entities": [
+        {
+          "name": "ASML",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "asml_2022_rf_09": {
+    "hash": "f03ccd375476e9f3c1b7765b17095e7cb170c5204d4852e6544bf36b78e69c4e",
+    "graph": {
+      "article_id": "asml_2022_rf_09",
+      "entities": [
+        {
+          "name": "ASML",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "amat_2022_rf_00": {
+    "hash": "8613e9cae0c46d5f874af9fc1a20db3a2a9c4ffa089c4bd6669e8e994f4d7f0b",
+    "graph": {
+      "article_id": "amat_2022_rf_00",
+      "entities": [
+        {
+          "name": "Applied Materials, Inc.",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "amat_2022_rf_01": {
+    "hash": "c130602d00334b7952978316c3c3133a00c8e00fec4ba86495b94dfca410df88",
+    "graph": {
+      "article_id": "amat_2022_rf_01",
+      "entities": [
+        {
+          "name": "Applied Global Services",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "amat_2022_rf_02": {
+    "hash": "cf897cc70deb6c1c57a8996275c3557a8336a88d8ab92f121d8fc5aea680ab7a",
+    "graph": {
+      "article_id": "amat_2022_rf_02",
+      "entities": [
+        {
+          "name": "Applied Materials",
+          "type": "company"
+        },
+        {
+          "name": "Samsung Electronics Co., Ltd.",
+          "type": "company"
+        },
+        {
+          "name": "Taiwan Semiconductor Manufacturing Company Limited",
+          "type": "company"
+        },
+        {
+          "name": "Intel Corporation",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "amat_2022_rf_03": {
+    "hash": "c0576f3be88cac3ea2ae748117b3f97d1d6238bc216c35f43d7e76f31e7d91a2",
+    "graph": {
+      "article_id": "amat_2022_rf_03",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "amat_2022_rf_04": {
+    "hash": "b7249bbeabca5c3b406afd25d02b81fd6fac97211354417af85297328e36b15a",
+    "graph": {
+      "article_id": "amat_2022_rf_04",
+      "entities": [],
+      "relations": []
+    }
+  },
+  "amat_2022_rf_05": {
+    "hash": "12fdbdfae8035ecaa01c3158cf47b55464926138554a92ee632dc2f60d1b9904",
+    "graph": {
+      "article_id": "amat_2022_rf_05",
+      "entities": [
+        {
+          "name": "Applied Ventures, LLC",
+          "type": "vc"
+        },
+        {
+          "name": "Varian Semiconductor Equipment Associates, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "KLA-Tencor Corporation",
+          "type": "company"
+        },
+        {
+          "name": "KLA Corporation",
+          "type": "company"
+        },
+        {
+          "name": "General Motors\u2019 Delco Electronics Division",
+          "type": "company"
+        },
+        {
+          "name": "AT&T Technologies",
+          "type": "company"
+        },
+        {
+          "name": "Xilinx, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Advanced Micro Devices, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Intel Corporation",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "amat_2022_rf_06": {
+    "hash": "47a980e707542c93e096b3a286ad213436390348035e7490eee74a7e166a4e3b",
+    "graph": {
+      "article_id": "amat_2022_rf_06",
+      "entities": [
+        {
+          "name": "Applied Materials",
+          "type": "company"
+        },
+        {
+          "name": "Brocade Communications Systems, Inc.",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "lrcx_2022_rf_00": {
+    "hash": "0f527948424ef5008d4916968c35a4cb2234664d5f492d511ba3236581bfdfaf",
+    "graph": {
+      "article_id": "lrcx_2022_rf_00",
+      "entities": [
+        {
+          "name": "Lam Research Corporation",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "lrcx_2022_rf_01": {
+    "hash": "8c36a4137b8e6320d285f68843eb45956f5ce10c207a9fcd9a22829c67094fa7",
+    "graph": {
+      "article_id": "lrcx_2022_rf_01",
+      "entities": [
+        {
+          "name": "Lam Research Corporation",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "lrcx_2022_rf_02": {
+    "hash": "3027a2eddd0427aa3e43009008f97709e429247f4de97e3b4d3f1f6ef0db407a",
+    "graph": {
+      "article_id": "lrcx_2022_rf_02",
+      "entities": [
+        {
+          "name": "Lam Research Corporation",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  },
+  "lrcx_2022_rf_03": {
+    "hash": "16811a8a6b75f4822d4d5ca35326120aa47ad5e35682c9393f6be0c098ae7c5c",
+    "graph": {
+      "article_id": "lrcx_2022_rf_03",
+      "entities": [
+        {
+          "name": "Lam Research Corporation",
+          "type": "company"
+        }
+      ],
+      "relations": []
+    }
+  }
+}

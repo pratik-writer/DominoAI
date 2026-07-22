@@ -27,16 +27,6 @@
           "source": "ASML",
           "relation": "competitor_of",
           "target": "Nikon"
-        },
-        {
-          "source": "Canon",
-          "relation": "competitor_of",
-          "target": "ASML"
-        },
-        {
-          "source": "Nikon",
-          "relation": "competitor_of",
-          "target": "ASML"
         }
       ]
     }
@@ -67,28 +57,7 @@
           "type": "company"
         }
       ],
-      "relations": [
-        {
-          "source": "ASML",
-          "relation": "competitor_of",
-          "target": "Canon"
-        },
-        {
-          "source": "ASML",
-          "relation": "competitor_of",
-          "target": "Nikon"
-        },
-        {
-          "source": "ASML",
-          "relation": "competitor_of",
-          "target": "Applied Materials Inc."
-        },
-        {
-          "source": "ASML",
-          "relation": "competitor_of",
-          "target": "KLA-Tencor Corporation"
-        }
-      ]
+      "relations": []
     }
   },
   "asml_2022_rf_02": {
@@ -133,9 +102,9 @@
       ],
       "relations": [
         {
-          "source": "ASML",
-          "relation": "customer_of",
-          "target": "Carl Zeiss SMT GmbH"
+          "source": "Carl Zeiss SMT GmbH",
+          "relation": "supplier_of",
+          "target": "ASML"
         }
       ]
     }
@@ -146,20 +115,15 @@
       "article_id": "asml_2022_rf_05",
       "entities": [
         {
-          "name": "Carl Zeiss SMT GmbH",
+          "name": "ASML",
           "type": "company"
         },
         {
-          "name": "ASML",
+          "name": "Carl Zeiss SMT GmbH",
           "type": "company"
         }
       ],
       "relations": [
-        {
-          "source": "ASML",
-          "relation": "customer_of",
-          "target": "Carl Zeiss SMT GmbH"
-        },
         {
           "source": "Carl Zeiss SMT GmbH",
           "relation": "supplier_of",
@@ -202,19 +166,9 @@
         {
           "name": "ASML",
           "type": "company"
-        },
-        {
-          "name": "OECD",
-          "type": "company"
         }
       ],
-      "relations": [
-        {
-          "source": "ASML",
-          "relation": "customer_of",
-          "target": "OECD"
-        }
-      ]
+      "relations": []
     }
   },
   "asml_2022_rf_09": {
@@ -276,32 +230,9 @@
         {
           "name": "Intel Corporation",
           "type": "company"
-        },
-        {
-          "name": "AKT Aristo",
-          "type": "company"
-        },
-        {
-          "name": "PiVot Systems",
-          "type": "company"
         }
       ],
       "relations": [
-        {
-          "source": "Applied Materials",
-          "relation": "supplier_of",
-          "target": "Samsung Electronics Co., Ltd."
-        },
-        {
-          "source": "Applied Materials",
-          "relation": "supplier_of",
-          "target": "Taiwan Semiconductor Manufacturing Company Limited"
-        },
-        {
-          "source": "Applied Materials",
-          "relation": "supplier_of",
-          "target": "Intel Corporation"
-        },
         {
           "source": "Samsung Electronics Co., Ltd.",
           "relation": "customer_of",
@@ -324,12 +255,7 @@
     "hash": "c0576f3be88cac3ea2ae748117b3f97d1d6238bc216c35f43d7e76f31e7d91a2",
     "graph": {
       "article_id": "amat_2022_rf_03",
-      "entities": [
-        {
-          "name": "Applied",
-          "type": "company"
-        }
-      ],
+      "entities": [],
       "relations": []
     }
   },
@@ -337,12 +263,7 @@
     "hash": "b7249bbeabca5c3b406afd25d02b81fd6fac97211354417af85297328e36b15a",
     "graph": {
       "article_id": "amat_2022_rf_04",
-      "entities": [
-        {
-          "name": "Applied",
-          "type": "company"
-        }
-      ],
+      "entities": [],
       "relations": []
     }
   },
@@ -352,11 +273,11 @@
       "article_id": "amat_2022_rf_05",
       "entities": [
         {
-          "name": "Applied Materials",
+          "name": "Applied",
           "type": "company"
         },
         {
-          "name": "Varian Semiconductor Equipment Associates",
+          "name": "Varian Semiconductor Equipment Associates, Inc.",
           "type": "company"
         },
         {
@@ -364,7 +285,7 @@
           "type": "company"
         },
         {
-          "name": "General Motors",
+          "name": "General Motors\u2019 Delco Electronics Division",
           "type": "company"
         },
         {
@@ -390,68 +311,9 @@
         {
           "name": "Applied Ventures, LLC",
           "type": "vc"
-        },
-        {
-          "name": "Wilson Sonsini Goodrich & Rosati",
-          "type": "company"
-        },
-        {
-          "name": "Heller Ehrman White & McAuliffe",
-          "type": "company"
         }
       ],
-      "relations": [
-        {
-          "source": "Applied Materials",
-          "relation": "customer_of",
-          "target": "KLA-Tencor Corporation"
-        },
-        {
-          "source": "Applied Materials",
-          "relation": "supplier_of",
-          "target": "General Motors"
-        },
-        {
-          "source": "Applied Materials",
-          "relation": "supplier_of",
-          "target": "AT&T Technologies"
-        },
-        {
-          "source": "Varian Semiconductor Equipment Associates",
-          "relation": "portfolio_company_of",
-          "target": "Applied Materials"
-        },
-        {
-          "source": "Xilinx, Inc.",
-          "relation": "customer_of",
-          "target": "Advanced Micro Devices, Inc."
-        },
-        {
-          "source": "KLA Corporation",
-          "relation": "supplier_of",
-          "target": "Applied Materials"
-        },
-        {
-          "source": "Applied Ventures, LLC",
-          "relation": "lends_to",
-          "target": "Applied Materials"
-        },
-        {
-          "source": "Applied Materials",
-          "relation": "competitor_of",
-          "target": "KLA-Tencor Corporation"
-        },
-        {
-          "source": "Applied Materials",
-          "relation": "competitor_of",
-          "target": "Varian Semiconductor Equipment Associates"
-        },
-        {
-          "source": "Applied Materials",
-          "relation": "competitor_of",
-          "target": "KLA Corporation"
-        }
-      ]
+      "relations": []
     }
   },
   "amat_2022_rf_06": {
@@ -464,36 +326,11 @@
           "type": "company"
         },
         {
-          "name": "KPMG LLP",
-          "type": "company"
-        },
-        {
           "name": "Brocade Communications Systems, Inc.",
           "type": "company"
         }
       ],
-      "relations": [
-        {
-          "source": "Applied Materials",
-          "relation": "customer_of",
-          "target": "Brocade Communications Systems, Inc."
-        },
-        {
-          "source": "Brocade Communications Systems, Inc.",
-          "relation": "supplier_of",
-          "target": "Applied Materials"
-        },
-        {
-          "source": "Applied Materials",
-          "relation": "customer_of",
-          "target": "KPMG LLP"
-        },
-        {
-          "source": "KPMG LLP",
-          "relation": "supplier_of",
-          "target": "Applied Materials"
-        }
-      ]
+      "relations": []
     }
   },
   "lrcx_2022_rf_00": {
@@ -504,19 +341,9 @@
         {
           "name": "Lam Research Corporation",
           "type": "company"
-        },
-        {
-          "name": "Securities and Exchange Commission",
-          "type": "company"
         }
       ],
-      "relations": [
-        {
-          "source": "Lam Research Corporation",
-          "relation": "lends_to",
-          "target": "Securities and Exchange Commission"
-        }
-      ]
+      "relations": []
     }
   },
   "lrcx_2022_rf_01": {
@@ -739,7 +566,7 @@
           "type": "company"
         },
         {
-          "name": "SEMI",
+          "name": "Novellus Systems Japan",
           "type": "company"
         },
         {
@@ -747,23 +574,7 @@
           "type": "company"
         }
       ],
-      "relations": [
-        {
-          "source": "Lam Research Corporation",
-          "relation": "customer_of",
-          "target": "Novellus Systems, Inc."
-        },
-        {
-          "source": "Lam Research Corporation",
-          "relation": "competitor_of",
-          "target": "Novellus Systems, Inc."
-        },
-        {
-          "source": "Lam Research Corporation",
-          "relation": "supplier_of",
-          "target": "SEMI"
-        }
-      ]
+      "relations": []
     }
   },
   "lrcx_2022_rf_08": {
@@ -776,6 +587,10 @@
           "type": "company"
         },
         {
+          "name": "Lam Research Corporation",
+          "type": "company"
+        },
+        {
           "name": "Avago Technologies",
           "type": "company"
         },
@@ -784,19 +599,11 @@
           "type": "company"
         },
         {
-          "name": "24/7 Customer",
-          "type": "company"
-        },
-        {
           "name": "Intel Corporation",
           "type": "company"
         },
         {
           "name": "Lattice Semiconductor Corporation",
-          "type": "company"
-        },
-        {
-          "name": "Lam Research Corporation",
           "type": "company"
         },
         {
@@ -813,10 +620,6 @@
         },
         {
           "name": "Watkins-Johnson",
-          "type": "company"
-        },
-        {
-          "name": "CA Technologies",
           "type": "company"
         },
         {
@@ -846,10 +649,6 @@
         {
           "name": "Felicis Ventures",
           "type": "vc"
-        },
-        {
-          "name": "Wilson Sonsini Goodrich & Rosati",
-          "type": "company"
         }
       ],
       "relations": []
@@ -970,19 +769,19 @@
           "type": "company"
         },
         {
-          "name": "Filmetrics",
-          "type": "company"
-        },
-        {
           "name": "ICOS",
           "type": "company"
         },
         {
-          "name": "Zeta",
+          "name": "Filmetrics",
           "type": "company"
         },
         {
           "name": "Xactix",
+          "type": "company"
+        },
+        {
+          "name": "Primaxx",
           "type": "company"
         }
       ],
@@ -1121,6 +920,10 @@
           "type": "company"
         },
         {
+          "name": "EDB Investment Pte. Ltd.",
+          "type": "vc"
+        },
+        {
           "name": "Global Unichip Corporation",
           "type": "company"
         },
@@ -1137,19 +940,17 @@
           "type": "company"
         },
         {
-          "name": "TSMC Global Ltd.",
-          "type": "company"
-        },
-        {
-          "name": "TSMC Holding Ltd.",
-          "type": "company"
-        },
-        {
           "name": "Xintec, Inc.",
           "type": "company"
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "source": "Systems on Silicon Manufacturing Company Pte. Ltd.",
+          "relation": "portfolio_company_of",
+          "target": "EDB Investment Pte. Ltd."
+        }
+      ]
     }
   },
   "tsm_2022_rf_02": {
@@ -1239,7 +1040,7 @@
           "type": "company"
         },
         {
-          "name": "TSMC Arizona Corporation",
+          "name": "TSMC Arizona",
           "type": "company"
         },
         {
@@ -1330,10 +1131,6 @@
           "type": "company"
         },
         {
-          "name": "VMware",
-          "type": "company"
-        },
-        {
           "name": "Xilinx, Inc.",
           "type": "company"
         }
@@ -1347,6 +1144,10 @@
       "article_id": "intc_2022_rf_02",
       "entities": [
         {
+          "name": "Intel",
+          "type": "company"
+        },
+        {
           "name": "TSMC",
           "type": "company"
         },
@@ -1359,7 +1160,18 @@
           "type": "company"
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "source": "Intel",
+          "relation": "competitor_of",
+          "target": "TSMC"
+        },
+        {
+          "source": "Intel",
+          "relation": "competitor_of",
+          "target": "Samsung"
+        }
+      ]
     }
   },
   "intc_2022_rf_03": {
@@ -1376,13 +1188,7 @@
           "type": "company"
         }
       ],
-      "relations": [
-        {
-          "source": "Intel",
-          "relation": "competitor_of",
-          "target": "TSMC"
-        }
-      ]
+      "relations": []
     }
   },
   "intc_2022_rf_04": {
@@ -1428,11 +1234,11 @@
       "article_id": "intc_2022_rf_08",
       "entities": [
         {
-          "name": "Mobileye",
+          "name": "Intel",
           "type": "company"
         },
         {
-          "name": "Intel",
+          "name": "Mobileye",
           "type": "company"
         }
       ],
@@ -1462,10 +1268,6 @@
       "entities": [
         {
           "name": "Habana Labs",
-          "type": "company"
-        },
-        {
-          "name": "SolarWinds Corporation",
           "type": "company"
         },
         {
@@ -1541,11 +1343,11 @@
           "type": "company"
         },
         {
-          "name": "Inotera Memories, Inc.",
+          "name": "Micron Technology Utah, LLC",
           "type": "company"
         },
         {
-          "name": "Micron Technology Utah, LLC",
+          "name": "Inotera Memories, Inc.",
           "type": "company"
         },
         {
@@ -1591,6 +1393,10 @@
       "article_id": "mu_2022_rf_03",
       "entities": [
         {
+          "name": "Micron",
+          "type": "company"
+        },
+        {
           "name": "Kioxia Holdings Corporation",
           "type": "company"
         },
@@ -1616,10 +1422,6 @@
       "article_id": "mu_2022_rf_04",
       "entities": [
         {
-          "name": "Micron",
-          "type": "company"
-        },
-        {
           "name": "Kioxia Holdings Corporation",
           "type": "company"
         },
@@ -1642,9 +1444,44 @@
         {
           "name": "ChangXin Memory Technologies, Inc.",
           "type": "company"
+        },
+        {
+          "name": "Micron",
+          "type": "company"
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "source": "Micron",
+          "relation": "competitor_of",
+          "target": "Kioxia Holdings Corporation"
+        },
+        {
+          "source": "Micron",
+          "relation": "competitor_of",
+          "target": "Samsung Electronics Co., Ltd."
+        },
+        {
+          "source": "Micron",
+          "relation": "competitor_of",
+          "target": "SK hynix Inc."
+        },
+        {
+          "source": "Micron",
+          "relation": "competitor_of",
+          "target": "Western Digital Corporation"
+        },
+        {
+          "source": "Micron",
+          "relation": "competitor_of",
+          "target": "Yangtze Memory Technologies Co., Ltd."
+        },
+        {
+          "source": "Micron",
+          "relation": "competitor_of",
+          "target": "ChangXin Memory Technologies, Inc."
+        }
+      ]
     }
   },
   "mu_2022_rf_05": {
@@ -1719,10 +1556,6 @@
           "type": "company"
         },
         {
-          "name": "CDW Corporation",
-          "type": "company"
-        },
-        {
           "name": "Qorvo, Inc.",
           "type": "company"
         },
@@ -1736,10 +1569,6 @@
         },
         {
           "name": "MEMC Electronic Materials, Inc.",
-          "type": "company"
-        },
-        {
-          "name": "Albany International Corp.",
           "type": "company"
         },
         {
@@ -1804,26 +1633,6 @@
         {
           "name": "NVIDIA Corporation",
           "type": "company"
-        },
-        {
-          "name": "Twitter",
-          "type": "company"
-        },
-        {
-          "name": "Facebook",
-          "type": "company"
-        },
-        {
-          "name": "LinkedIn",
-          "type": "company"
-        },
-        {
-          "name": "Instagram",
-          "type": "company"
-        },
-        {
-          "name": "YouTube",
-          "type": "company"
         }
       ],
       "relations": []
@@ -1839,21 +1648,11 @@
           "type": "company"
         },
         {
-          "name": "SoftBank Group Corp.",
-          "type": "company"
-        },
-        {
           "name": "Arm Limited",
           "type": "company"
         }
       ],
-      "relations": [
-        {
-          "source": "Arm Limited",
-          "relation": "portfolio_company_of",
-          "target": "SoftBank Group Corp."
-        }
-      ]
+      "relations": []
     }
   },
   "nvda_2022_rf_02": {
@@ -2104,14 +1903,14 @@
           "target": "NVIDIA"
         },
         {
-          "source": "NVIDIA",
+          "source": "Advanced Micro Devices, Inc.",
           "relation": "competitor_of",
-          "target": "Advanced Micro Devices, Inc."
+          "target": "NVIDIA"
         },
         {
-          "source": "NVIDIA",
+          "source": "Intel Corporation",
           "relation": "competitor_of",
-          "target": "Intel Corporation"
+          "target": "NVIDIA"
         }
       ]
     }
@@ -2121,6 +1920,10 @@
     "graph": {
       "article_id": "nvda_2022_rf_06",
       "entities": [
+        {
+          "name": "NVIDIA",
+          "type": "company"
+        },
         {
           "name": "Advanced Micro Devices, Inc.",
           "type": "company"
@@ -2143,6 +1946,10 @@
         },
         {
           "name": "Baidu, Inc.",
+          "type": "company"
+        },
+        {
+          "name": "Arm",
           "type": "company"
         },
         {
@@ -2195,14 +2002,6 @@
         },
         {
           "name": "Marvell Technology Group",
-          "type": "company"
-        },
-        {
-          "name": "NVIDIA",
-          "type": "company"
-        },
-        {
-          "name": "Arm",
           "type": "company"
         }
       ],
@@ -2340,23 +2139,11 @@
           "type": "company"
         },
         {
-          "name": "Microsoft Corporation",
-          "type": "company"
-        },
-        {
           "name": "Texas Instruments Incorporated",
           "type": "company"
         },
         {
-          "name": "Sun Microsystems, Inc.",
-          "type": "company"
-        },
-        {
           "name": "Hewlett-Packard Company",
-          "type": "company"
-        },
-        {
-          "name": "Booz Allen Hamilton Inc.",
           "type": "company"
         },
         {
@@ -2390,14 +2177,6 @@
         },
         {
           "name": "Hewlett-Packard Corp.",
-          "type": "company"
-        },
-        {
-          "name": "Cooley LLP",
-          "type": "company"
-        },
-        {
-          "name": "Lockheed Missiles and Space Company",
           "type": "company"
         }
       ],
@@ -2435,15 +2214,19 @@
           "type": "company"
         },
         {
-          "name": "PCI-SIG Corporation",
-          "type": "company"
-        },
-        {
           "name": "Sony Interactive Entertainment, Inc.",
           "type": "company"
         },
         {
           "name": "Arm",
+          "type": "company"
+        },
+        {
+          "name": "Xilinx",
+          "type": "company"
+        },
+        {
+          "name": "Pensando",
           "type": "company"
         }
       ],
@@ -2593,6 +2376,10 @@
           "type": "company"
         },
         {
+          "name": "ARM",
+          "type": "company"
+        },
+        {
           "name": "Lattice Semiconductor Corporation",
           "type": "company"
         },
@@ -2704,24 +2491,7 @@
     "hash": "71a41ae60f93ef1f91f3441172842043e93d325fa8092d07d349c53ff000415f",
     "graph": {
       "article_id": "amd_2022_rf_08",
-      "entities": [
-        {
-          "name": "Bloomberg",
-          "type": "company"
-        },
-        {
-          "name": "Fortune",
-          "type": "company"
-        },
-        {
-          "name": "Barron\u2019s",
-          "type": "company"
-        },
-        {
-          "name": "Forbes",
-          "type": "company"
-        }
-      ],
+      "entities": [],
       "relations": []
     }
   },
@@ -2900,6 +2670,10 @@
         {
           "name": "Veoneer",
           "type": "company"
+        },
+        {
+          "name": "Arriver",
+          "type": "company"
         }
       ],
       "relations": []
@@ -2973,10 +2747,6 @@
           "type": "company"
         },
         {
-          "name": "AT&T",
-          "type": "company"
-        },
-        {
           "name": "LSI Corporation",
           "type": "company"
         },
@@ -2986,14 +2756,6 @@
         },
         {
           "name": "Brocade Communications Systems LLC",
-          "type": "company"
-        },
-        {
-          "name": "CA, Inc.",
-          "type": "company"
-        },
-        {
-          "name": "VMware, Inc.",
           "type": "company"
         }
       ],
@@ -3006,11 +2768,11 @@
       "article_id": "avgo_2022_rf_01",
       "entities": [
         {
-          "name": "VMware, Inc.",
+          "name": "Broadcom",
           "type": "company"
         },
         {
-          "name": "Broadcom",
+          "name": "VMware, Inc.",
           "type": "company"
         }
       ],
@@ -3049,10 +2811,6 @@
         },
         {
           "name": "Brocade",
-          "type": "company"
-        },
-        {
-          "name": "Arcot",
           "type": "company"
         }
       ],
@@ -3234,79 +2992,7 @@
           "type": "company"
         },
         {
-          "name": "Atlassian Corporation, Plc",
-          "type": "company"
-        },
-        {
-          "name": "BeyondTrust Corporation",
-          "type": "company"
-        },
-        {
-          "name": "BMC Software Inc.",
-          "type": "company"
-        },
-        {
-          "name": "CrowdStrike Holdings, Inc.",
-          "type": "company"
-        },
-        {
-          "name": "CyberArk Software, Ltd.",
-          "type": "company"
-        },
-        {
-          "name": "Dino-Software Corporation",
-          "type": "company"
-        },
-        {
           "name": "International Business Machines Corporation",
-          "type": "company"
-        },
-        {
-          "name": "Microsoft Corporation",
-          "type": "company"
-        },
-        {
-          "name": "New Relic, Inc.",
-          "type": "company"
-        },
-        {
-          "name": "OpenText Corporation",
-          "type": "company"
-        },
-        {
-          "name": "Oracle Corporation",
-          "type": "company"
-        },
-        {
-          "name": "Proofpoint, Inc.",
-          "type": "company"
-        },
-        {
-          "name": "Rocket Software, Inc.",
-          "type": "company"
-        },
-        {
-          "name": "SailPoint Technologies Holdings, Inc.",
-          "type": "company"
-        },
-        {
-          "name": "Salesforce.com, Inc.",
-          "type": "company"
-        },
-        {
-          "name": "ServiceNow, Inc.",
-          "type": "company"
-        },
-        {
-          "name": "SolarWinds Corporation",
-          "type": "company"
-        },
-        {
-          "name": "Splunk, Inc.",
-          "type": "company"
-        },
-        {
-          "name": "Zscaler, Inc.",
           "type": "company"
         }
       ],
@@ -3343,30 +3029,6 @@
           "type": "company"
         },
         {
-          "name": "PepsiCo, Inc.",
-          "type": "company"
-        },
-        {
-          "name": "General Motors Corporation",
-          "type": "company"
-        },
-        {
-          "name": "Pacven Investment, Ltd.",
-          "type": "vc"
-        },
-        {
-          "name": "Hume Industries Ltd.",
-          "type": "company"
-        },
-        {
-          "name": "LSI Corporation",
-          "type": "company"
-        },
-        {
-          "name": "PriceWaterhouseCoopers",
-          "type": "company"
-        },
-        {
           "name": "SanDisk Corporation",
           "type": "company"
         },
@@ -3379,20 +3041,16 @@
           "type": "company"
         },
         {
-          "name": "Wilson Sonsini Goodrich & Rosati",
-          "type": "company"
-        },
-        {
-          "name": "Yuasa & Hara",
-          "type": "company"
-        },
-        {
-          "name": "Howrey & Simon",
+          "name": "LSI Corporation",
           "type": "company"
         },
         {
           "name": "Nortel Networks Corporation",
           "type": "company"
+        },
+        {
+          "name": "Pacven Investment, Ltd.",
+          "type": "vc"
         }
       ],
       "relations": []
@@ -3409,10 +3067,6 @@
         },
         {
           "name": "LSI",
-          "type": "company"
-        },
-        {
-          "name": "VMware",
           "type": "company"
         }
       ],

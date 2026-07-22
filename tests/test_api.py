@@ -1,5 +1,6 @@
 """Tests for the FastAPI app using TestClient and a fake pipeline."""
 
+import os
 import pytest
 from fastapi.testclient import TestClient
 
@@ -16,17 +17,19 @@ class FakePipeline:
 
 
 @pytest.fixture
-def client(monkeypatch):
-    """Build a TestClient with the pipeline replaced by a fake.
+def client():
+    """Build a TestClient, skipping file loading for speed."""
+    # Set env var to skip loading raw SEC filings
+    os.environ["DOMINO_NO_LOAD_FILES"] = "1"
 
-    We import the app module fresh, then overwrite app.state.pipeline
-    inside the TestClient context manager so lifespan runs first.
-    """
     import api as api_module
 
     with TestClient(api_module.app) as c:
         api_module.app.state.pipeline = FakePipeline()
         yield c
+
+    # Clean up
+    del os.environ["DOMINO_NO_LOAD_FILES"]
 
 
 def test_health(client):

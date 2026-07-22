@@ -60,18 +60,47 @@ uvicorn api:app --reload
 
 ### Run with Docker (Optional)
 
-```bash
+**On Windows PowerShell:**
+```powershell
 # Build and start both API and React frontend
-docker-compose up
+docker compose up
 
 # Frontend at http://localhost:3000
 # API at http://localhost:8000
 ```
 
+**On macOS/Linux:**
+```bash
+# Build and start both API and React frontend
+docker-compose up
+# or: docker compose up
+
+# Frontend at http://localhost:3000
+# API at http://localhost:8000
+```
+
+**First run:** ~5-10 minutes (builds images)
+**Subsequent runs:** ~10 seconds (uses cache)
+
+**To stop:**
+```powershell
+docker compose down
+```
+
 ### Quick Test
 
-```bash
+**Test API (Windows PowerShell):**
+```powershell
 # In a new terminal, test the API
+$body = @{query = "Who is exposed to TSMC?"} | ConvertTo-Json
+Invoke-WebRequest -Uri "http://localhost:8000/ask" `
+  -Method Post `
+  -Headers @{"Content-Type"="application/json"} `
+  -Body $body
+```
+
+**Test API (bash/curl):**
+```bash
 curl -X POST http://localhost:8000/ask \
   -H "Content-Type: application/json" \
   -d '{"query": "Who is exposed to TSMC?"}'
@@ -944,6 +973,207 @@ Then run the script again.
 
 **How to think about it:**
 Imagine a financial analyst asking: "If TSMC faced supply disruption, who would be impacted?" The system builds a map of relationships (TSMC supplies NVIDIA, NVIDIA competes with AMD, AMD supplies Broadcom, etc.) and surfaces all reachable companies in seconds. No manual research needed.
+
+---
+
+## Troubleshooting
+
+### Docker/Docker Compose Issues
+
+#### Error: `docker-compose : The term 'docker-compose' is not recognized`
+
+**On Windows PowerShell:**
+
+Modern Docker Desktop for Windows uses `docker compose` (as a subcommand, not a standalone tool). The hyphenated `docker-compose` command is from an older standalone tool.
+
+**Fix — Choose one:**
+
+**Option 1: Use `docker compose` (recommended for Windows)**
+```powershell
+# Instead of: docker-compose up
+# Use:
+docker compose up
+```
+
+**Option 2: Install standalone docker-compose**
+```powershell
+# Via Chocolatey (if installed)
+choco install docker-compose
+
+# Or via direct download from: 
+# https://github.com/docker/compose/releases
+```
+
+**Option 3: Use the npm-based docker-compose**
+```powershell
+npm install -g docker-compose
+```
+
+**Verify Docker works:**
+```powershell
+docker --version
+docker compose version
+```
+
+---
+
+#### Error: `Address already in use`
+
+**Problem:** Ports 3000 (frontend) or 8000 (API) are already in use.
+
+**Solution:**
+1. **Option A:** Kill the process using that port
+   ```powershell
+   # Find what's using port 8000
+   netstat -ano | findstr :8000
+   
+   # Kill it (replace PID with actual number)
+   taskkill /PID <PID> /F
+   ```
+
+2. **Option B:** Change the port in `docker-compose.yml`
+   ```yaml
+   services:
+     api:
+       ports:
+         - "8001:8000"  # Changed from 8000 to 8001
+     frontend:
+       ports:
+         - "3001:3000"  # Changed from 3000 to 3001
+   ```
+   Then access at http://localhost:3001 (frontend) and http://localhost:8001 (API)
+
+---
+
+#### Error: `LIGHTNING_API_KEY is not set`
+
+**Problem:** `.env` file is missing or keys aren't configured.
+
+**Solution:**
+```powershell
+# Copy the example
+Copy-Item .env.example .env
+
+# Edit .env with your credentials
+# Open in notepad or VS Code:
+notepad .env
+```
+
+Add these lines:
+```
+LIGHTNING_API_KEY=sk-lit-your-actual-key-here
+SEC_USER_AGENT=Your Name your.email@example.com
+```
+
+---
+
+#### Error: `Cannot find module or package`
+
+**Problem:** Dependencies aren't installed.
+
+**Local setup:**
+```powershell
+pip install -e .
+```
+
+**Docker:**
+```powershell
+# Force rebuild
+docker compose up --build
+```
+
+---
+
+### Local (Non-Docker) Issues
+
+#### ModuleNotFoundError: No module named 'domino'
+
+**Problem:** Python can't find the package.
+
+**Solution:**
+```powershell
+# Make sure you're in the project root
+cd d:\careerops
+
+# Activate virtual environment
+.\.venv\Scripts\activate
+
+# Install in editable mode
+pip install -e .
+```
+
+Then always set PYTHONPATH when running scripts:
+```powershell
+$env:PYTHONPATH = "."
+python scripts\backtest_tsmc.py
+```
+
+---
+
+#### Tests fail with import errors
+
+**Solution:**
+```powershell
+# Ensure PYTHONPATH is set
+$env:PYTHONPATH = "."
+
+# Run tests
+pytest tests/ -v
+```
+
+---
+
+### Frontend Issues
+
+#### Frontend can't reach API (CORS error)
+
+**Error in browser console:** `Access to XMLHttpRequest blocked by CORS policy`
+
+**Solution:** API must be running and CORS must be configured.
+
+1. **Verify API is running:**
+   ```powershell
+   curl http://localhost:8000/health
+   # Should return: {"status":"ok","corpus_size":...}
+   ```
+
+2. **CORS is already configured in `api.py`** — it allows `localhost:3000`
+
+3. **If still getting CORS error:** 
+   - Check browser console for exact error
+   - Make sure both services are running: `docker compose ps`
+   - Restart services: `docker compose down && docker compose up`
+
+---
+
+### Performance Issues
+
+#### System is slow on first startup
+
+**Normal behavior:**
+- First run downloads embedding model (~200MB): 30-60 seconds
+- First extraction run: ~30 seconds (LLM calls)
+- Subsequent runs: ~1-2 seconds (cached)
+
+**To speed up:**
+- Use SSD (better than HDD)
+- Pre-download model: `python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L6-v2')"`
+
+---
+
+#### Docker build takes forever
+
+**Normal behavior:** First build downloads base images and installs dependencies.
+
+**To speed up:**
+```powershell
+# Build in the background while doing something else
+docker compose up --build
+
+# Or rebuild just backend or frontend
+docker compose up --build api
+docker compose up --build frontend
+```
 
 ---
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
@@ -11,10 +12,10 @@ from pydantic import BaseModel, Field
 from domino.config import get_settings
 from domino.corpus import load_articles
 from domino.graph import GraphStore
-from domino.graph_cache import build_graph_cache
+from domino.graph_cache import build_graph_cache, _load_cache
 from domino.hybrid import HybridRetriever
 from domino.llm import LLMClient
-from domino.models import Answer
+from domino.models import Answer, ArticleGraph, RetrievedDoc
 from domino.pipeline import RAGPipeline
 from domino.retrieval import Retriever
 
@@ -23,14 +24,43 @@ class AskRequest(BaseModel):
     query: str = Field(..., min_length=1, max_length=1000)
 
 
+class NoOpRetriever:
+    """Dummy retriever that returns no results."""
+    def search(self, query: str, k: int) -> list[RetrievedDoc]:
+        return []
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     settings = get_settings()
-    articles = load_articles(settings.data_dir)
-    retriever = Retriever(articles, settings.embed_model)
+    articles = []
+
+    # Skip loading raw files if DOMINO_NO_LOAD_FILES is set (for tests)
+    if not os.getenv("DOMINO_NO_LOAD_FILES"):
+        try:
+            articles = load_articles(settings.raw_filings_dir)
+        except Exception:
+            pass  # Fallback to cache-only mode
+
+    # Create retriever
+    if articles:
+        retriever = Retriever(articles, settings.embed_model)
+    else:
+        retriever = NoOpRetriever()
+
     llm = LLMClient.from_settings(settings)
 
-    article_graphs = build_graph_cache(articles, llm, settings.graph_cache_path)
+    # Build or load graphs
+    if articles:
+        article_graphs = build_graph_cache(articles, llm, settings.graph_cache_path)
+    else:
+        cache = _load_cache(settings.graph_cache_path)
+        article_graphs = [
+            ArticleGraph.model_validate(entry["graph"])
+            for entry in cache.values()
+            if "graph" in entry
+        ]
+
     graph = GraphStore(article_graphs)
     hybrid = HybridRetriever(retriever, graph, settings.hybrid_alpha, settings.hybrid_hops)
 
