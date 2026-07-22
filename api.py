@@ -17,7 +17,6 @@ from domino.hybrid import HybridRetriever
 from domino.llm import LLMClient
 from domino.models import Answer, ArticleGraph, RetrievedDoc
 from domino.pipeline import RAGPipeline
-from domino.retrieval import Retriever
 
 
 class AskRequest(BaseModel):
@@ -44,6 +43,7 @@ async def lifespan(app: FastAPI):
 
     # Create retriever
     if articles:
+        from domino.retrieval import Retriever  # lazy import to avoid TensorFlow/2GB alloc
         retriever = Retriever(articles, settings.embed_model)
     else:
         retriever = NoOpRetriever()

@@ -15,15 +15,20 @@ fails on any case; the escape hatch is an LLM call to extract query entities.
 
 from __future__ import annotations
 
+from typing import Protocol
+
 from domino.graph import GraphStore
 from domino.models import RetrievedDoc
-from domino.retrieval import Retriever
+
+
+class RetrieverProtocol(Protocol):
+    def search(self, query: str, k: int) -> list[RetrievedDoc]: ...
 
 
 class HybridRetriever:
     def __init__(
         self,
-        retriever: Retriever,
+        retriever: RetrieverProtocol,
         graph: GraphStore,
         alpha: float = 0.5,
         hops: int = 2,

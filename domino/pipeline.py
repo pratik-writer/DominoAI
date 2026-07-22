@@ -2,9 +2,14 @@
 
 from __future__ import annotations
 
+from typing import Protocol
+
 from domino.llm import LLMClient
 from domino.models import Answer, RetrievedDoc
-from domino.retrieval import Retriever
+
+
+class RetrieverProtocol(Protocol):
+    def search(self, query: str, k: int) -> list[RetrievedDoc]: ...
 
 
 PROMPT_TEMPLATE = """You are a financial risk analyst. Using ONLY the articles below, answer the user's question. Identify direct and indirect exposure paths. Cite the article id (e.g. [article_03]) for each claim. If the articles do not contain enough information, say so.
@@ -23,7 +28,7 @@ def build_prompt(query: str, docs: list[RetrievedDoc]) -> str:
 
 
 class RAGPipeline:
-    def __init__(self, retriever: Retriever, llm: LLMClient, top_k: int):
+    def __init__(self, retriever: RetrieverProtocol, llm: LLMClient, top_k: int):
         self._retriever = retriever
         self._llm = llm
         self._top_k = top_k
